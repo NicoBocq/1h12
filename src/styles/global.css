@@ -114,6 +114,11 @@
     outline: 2px solid var(--color-foreground);
     outline-offset: 4px;
   }
+
+  ::view-transition-group(shot) {
+    animation-duration: 380ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
 }
 
 @layer components {
@@ -167,4 +172,8 @@
 
 @utility auto-cols-wide {
   grid-auto-columns: 88%;
+}
+
+@utility max-h-zoom {
+  max-height: calc(100dvh - 9rem);
 }

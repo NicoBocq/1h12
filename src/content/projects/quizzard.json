@@ -1,36 +1,36 @@
 {
   "order": 1,
   "title": "Quizzard",
+  "link": "https://quizzard.1h12.com",
   "host": "quizzard.1h12.com",
   "stack": ["React", "TypeScript", "Vite", "PWA"],
   "year": "2026",
   "date": "2026-11",
-  "status": "soon",
   "category": {
     "en": "Role-playing game",
     "fr": "Jeu de rôle"
   },
   "pitch": {
-    "en": "A pixel-art RPG where you fight by answering questions, then staking how sure you are. Made for my daughter, open to everyone.",
-    "fr": "Un RPG en pixel art où l'on se bat en répondant à des questions, puis en misant sa certitude. Fait pour ma fille, ouvert à tout le monde."
+    "en": "It is a real pixel-art role-playing game, not a quiz in disguise: the questions are its combat system.",
+    "fr": "C'est un vrai jeu de rôle en pixel art, et non un QCM déguisé : on s'y bat à coups de bonnes réponses."
   },
   "question": {
-    "en": "Can one agent check another's work?",
-    "fr": "Un agent peut-il relire le travail d'un autre ?"
+    "en": "How do you turn a multiple-choice quiz into a game that is actually fun?",
+    "fr": "Comment faire d'un QCM un jeu vraiment amusant ?"
   },
   "models": "Claude Fable 5.2 · Opus 5.5 · Haiku 5.5",
   "story": {
     "idea": {
-      "en": "A game for my daughter, who is in sixth grade: a role-playing game where every fight is a question, and where you bet on your own answer.",
-      "fr": "Un jeu pour ma fille, en 6e : un jeu de rôle où chaque combat est une question, et où l'on parie sur sa propre réponse."
+      "fr": "Ma fille est en sixième. Je voulais lui faire un vrai jeu, avec une carte, des monstres et des boss, où l'on gagne les combats en répondant à des questions.",
+      "en": "My daughter is in sixth grade. I wanted to make her a real game, with a map, monsters and bosses, where you win fights by answering questions."
     },
     "iterations": {
-      "en": "It started as a revision tool for maths and English. Three days in, school questions were handed to the villain and the worlds became general knowledge: it had to be a game before being a holiday workbook.",
-      "fr": "Le jeu est parti comme un outil de révision de maths et d'anglais. Au bout de trois jours, les questions de cours ont été confiées au méchant et les mondes sont devenus de la culture générale : il fallait un jeu avant un cahier de vacances."
+      "fr": "Au départ, c'était un outil pour réviser les maths et l'anglais. Au bout de trois jours, il ressemblait trop à un cahier de vacances. Les mondes sont donc passés à la culture générale, et les questions de cours ont été confiées au méchant du jeu. Au fil des versions, le combat a pris les règles d'un jeu de rôle : on choisit la force de son coup, on gère ses bonus, et les boss lancent des sorts, comme la Gomme, qui efface peu à peu les réponses.",
+      "en": "It began as a tool for revising maths and English. After three days, it felt too much like a holiday workbook. So the worlds moved to general knowledge, and the school questions were handed to the game's villain. Over the versions, combat took on the rules of a role-playing game: you choose how hard to hit, you manage your bonuses, and the bosses cast spells, like the Eraser, which slowly rubs out the answers."
     },
     "bench": {
-      "en": "The 620 questions are written by AI. A second agent rereads them without knowing the right answer, and a third tries to prove the facts wrong.",
-      "fr": "Les 620 questions sont écrites par IA. Un second agent les relit sans connaître la bonne réponse, et un troisième cherche à prendre les faits en défaut."
+      "en": "On paper the idea was simple: a multiple-choice quiz inside a role-playing game. It was no fun as it stood, and it took a lot of conversations with the model to make it so. That is mostly where it helped me: talking through the rules, trying new ones and starting again, until the game was simple, worked, and had drawings that all belong together.",
+      "fr": "Sur le papier, l'idée était simple : un QCM dans un jeu de rôle. Elle n'avait rien d'amusant telle quelle, et il a fallu beaucoup de conversations avec le modèle pour qu'elle le devienne. C'est surtout là qu'il m'a servi : discuter des règles, en essayer de nouvelles et recommencer, jusqu'à obtenir un jeu simple, qui fonctionne et dont tous les dessins vont ensemble."
     }
   },
   "format": "phone",

@@ -30,3 +30,24 @@ const [user, domain] = profile.email.split('@')
     <span class="flex items-center gap-2 font-mono text-2xs whitespace-nowrap text-muted"><Mark class="size-4" />© 2026 — 1h12.com</span>
   </div>
 </footer>
+
+<script>
+  const link = document.getElementById('emailLink')
+
+  link?.addEventListener('click', (event) => {
+    event.preventDefault()
+    const email = `${link.dataset.user}@${link.dataset.domain}`
+    navigator.clipboard
+      .writeText(email)
+      .then(() => {
+        const label = link.textContent
+        link.textContent = 'COPIED!'
+        setTimeout(() => {
+          link.textContent = label
+        }, 2000)
+      })
+      .catch(() => {
+        window.location.href = `mailto:${email}`
+      })
+  })
+</script>

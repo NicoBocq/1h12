@@ -47,10 +47,11 @@ interface Site {
   resume: { experience: Job[]; education: Degree[]; teaching: Course[] }
   ui: {
     sections: { method: Localized; career: Localized }
-    work: Record<'live' | 'soon' | 'bench' | 'idea' | 'iterations' | 'read' | 'all' | 'next', Localized>
-    resume: Record<'about' | 'experience' | 'skills' | 'projects' | 'projectsIntro' | 'teaching' | 'education' | 'languages', Localized>
+    work: Record<'bench' | 'idea' | 'iterations' | 'read' | 'all' | 'next', Localized>
+    resume: Record<'about' | 'experience' | 'skills' | 'projects' | 'teaching' | 'education' | 'languages', Localized>
     skillLabels: { product: Localized; ai: Localized; tech: string }
     nav: Record<'back' | 'print' | 'resume' | 'fullResume', Localized>
+    viewer: Record<'close' | 'previous' | 'next', Localized>
     meta: {
       home: { title: string; description: Localized }
       resume: { title: Localized; description: Localized }
@@ -68,17 +69,17 @@ export const site: Site = {
     shortRole: 'Product Engineer',
     tagline: {
       lead: {
-        en: 'This is what I make on the side.',
-        fr: 'Ici, ce que je fabrique à côté.',
+        en: 'This is what I build in my spare time.',
+        fr: 'Voici ce que je fabrique sur mon temps libre.',
       },
       rest: {
-        en: 'Games and apps that started from an urge: to delight my daughter, to fix what annoys me, to see how far the models go.',
-        fr: "Des jeux et des apps partis d'une envie : faire plaisir à ma fille, corriger ce qui m'agace, voir jusqu'où vont les modèles.",
+        en: 'They are games and apps that each began with something I wanted: to make my daughter happy, to fix a detail that annoyed me, or simply to see what AI could do.',
+        fr: "Ce sont des jeux et des applications nés d'une envie : faire plaisir à ma fille, régler un détail qui m'agaçait, ou simplement voir de quoi les IA étaient capables.",
       },
     },
     premise: {
-      en: 'None of them is hand-coded. Each one was a test bench for the models of its day.',
-      fr: "Aucun n'est codé à la main. Chacun a servi de banc d'essai aux modèles du moment.",
+      en: "I didn't write the code for any of them. Each project was also a chance to try the AI models that had just come out.",
+      fr: "Je n'ai écrit le code d'aucun d'entre eux. Chaque projet a aussi été l'occasion d'essayer les modèles d'IA qui venaient de sortir.",
     },
     status: {
       en: 'Open to opportunities · CDI · Remote or Marseille area',
@@ -140,8 +141,8 @@ export const site: Site = {
   ],
   career: {
     text: {
-      en: 'First website in 1999. Twelve years at La Provence, a regional daily, as digital project manager and then journalist. Back to building products in 2019, at INFORCA today.',
-      fr: "Premier site web en 1999. Douze ans à La Provence, chef de projet numérique puis journaliste. De retour au produit en 2019, aujourd'hui chez INFORCA.",
+      en: 'I built my first website in 1999. I then spent twelve years at La Provence, a regional daily, first as digital project manager and then as a journalist. I came back to web development in 2019, and I work at INFORCA today.',
+      fr: "J'ai fait mon premier site web en 1999. J'ai ensuite passé douze ans à La Provence, d'abord comme chef de projet numérique, puis comme journaliste. Je suis revenu au développement web en 2019, et je travaille aujourd'hui chez INFORCA.",
     },
     origin: {
       en: '1h12 is the title of my graduation short film. I kept the domain.',
@@ -160,13 +161,15 @@ export const site: Site = {
         location: 'Remote / Monaco',
         details: {
           en: [
-            '<strong>Fashion PIM</strong>: a product information system for a B2B fashion client, over a million products. Two role-based apps, an API and an async worker. I wrote the codebase by hand from 2022; since late 2025 it has kept evolving without me writing a line, through agents I direct. Stack: Next.js, PostgreSQL, pg-boss, Docker, Coolify.',
+            '<strong>Fashion PIM</strong>: a product information system for a B2B fashion client, over a million products. Two role-based apps, an API and an async worker. Stack: Next.js, PostgreSQL, pg-boss, Docker, Coolify.',
             '<strong>AI photo studio</strong>: built on top of the PIM, it starts from the raw hanger shot and batch-produces the ghost mannequin, then the garment worn, front and back (Gemini).',
+            "<strong>Government of Monaco</strong>: contributed to the government's web project, built on Ibexa (PHP CMS, Symfony).",
             '<strong>Also</strong>: a SaaS coaching platform for 300 coaches and coachees (Stripe subscriptions, automated PDFs) and a React Native mobile app for regularity rallies.',
           ],
           fr: [
-            "<strong>PIM mode</strong> : système d'information produit pour un client B2B de la mode, plus d'un million de produits. Deux applications par rôle, une API et un worker asynchrone. J'ai écrit la base à la main à partir de 2022 ; depuis fin 2025, elle évolue sans que j'écrive une ligne, avec des agents que je dirige. Stack : Next.js, PostgreSQL, pg-boss, Docker, Coolify.",
+            "<strong>PIM mode</strong> : système d'information produit pour un client B2B de la mode, plus d'un million de produits. Deux applications par rôle, une API et un worker asynchrone. Stack : Next.js, PostgreSQL, pg-boss, Docker, Coolify.",
             '<strong>Studio photo IA</strong> : construit sur le PIM, il part de la photo brute sur cintre et produit par lots le mannequin fantôme, puis le vêtement porté, de face et de dos (Gemini).',
+            '<strong>Gouvernement de Monaco</strong> : participation au projet web du gouvernement, construit sur Ibexa (CMS PHP, Symfony).',
             '<strong>Aussi</strong> : une plateforme SaaS de coaching pour 300 coachs et coachés (abonnements Stripe, PDF générés automatiquement) et une application mobile React Native pour des rallyes de régularité.',
           ],
         },
@@ -307,14 +310,6 @@ export const site: Site = {
       },
     },
     work: {
-      live: {
-        en: 'Live',
-        fr: 'En ligne',
-      },
-      soon: {
-        en: 'Launching soon',
-        fr: 'Bientôt en ligne',
-      },
       bench: {
         en: 'Test bench',
         fr: "Banc d'essai",
@@ -356,10 +351,6 @@ export const site: Site = {
       projects: {
         en: 'Side projects',
         fr: 'Projets personnels',
-      },
-      projectsIntro: {
-        en: 'Made on the side, without writing the code. Each one was a test bench for the models of its day; the story behind each is on 1h12.com.',
-        fr: "Faits à côté, sans écrire le code. Chacun a servi de banc d'essai aux modèles du moment ; le récit de chaque projet est sur 1h12.com.",
       },
       teaching: {
         en: 'Teaching',
@@ -403,12 +394,26 @@ export const site: Site = {
         fr: 'CV complet',
       },
     },
+    viewer: {
+      close: {
+        en: 'Close',
+        fr: 'Fermer',
+      },
+      previous: {
+        en: 'Previous screenshot',
+        fr: 'Capture précédente',
+      },
+      next: {
+        en: 'Next screenshot',
+        fr: 'Capture suivante',
+      },
+    },
     meta: {
       home: {
         title: 'Nicolas Bocquet - Product Engineer',
         description: {
-          en: 'Nicolas Bocquet, product engineer in Marseille. This is what I make on the side: games and apps, none hand-coded, each one a test bench for the AI models of its day.',
-          fr: "Nicolas Bocquet, product engineer à Marseille. Ici, ce que je fabrique à côté : des jeux et des apps, aucun codé à la main, chacun a servi de banc d'essai aux modèles d'IA du moment.",
+          en: "Nicolas Bocquet, product engineer in Marseille. This is what I build in my spare time: games and apps whose code I didn't write, each one a chance to try the AI models that had just come out.",
+          fr: "Nicolas Bocquet, product engineer à Marseille. Voici ce que je fabrique sur mon temps libre : des jeux et des applications dont je n'ai pas écrit le code, et qui m'ont servi à essayer les modèles d'IA à leur sortie.",
         },
       },
       resume: {

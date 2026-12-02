@@ -4,3 +4,25 @@
     <path class="fill-foreground transition-colors" d="M50 6a44 44 0 0 1 0 88z"></path>
   </svg>
 </button>
+
+<script>
+  type Theme = 'dark' | 'light'
+
+  const toggle = document.getElementById('themeToggle')
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
+
+  function setTheme(theme: Theme) {
+    document.body.setAttribute('data-theme', theme)
+    toggle?.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false')
+    localStorage.setItem('theme', theme)
+  }
+
+  if (toggle) {
+    const stored = localStorage.getItem('theme')
+    if (stored === 'dark' || stored === 'light') setTheme(stored)
+    else if (prefersDark.matches) setTheme('dark')
+
+    toggle.addEventListener('click', () => setTheme(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'))
+    prefersDark.addEventListener('change', (event) => setTheme(event.matches ? 'dark' : 'light'))
+  }
+</script>

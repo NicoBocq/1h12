@@ -1,4 +1,5 @@
 ---
+import HeroName from '../components/HeroName.astro'
 import Label from '../components/Label.astro'
 import LiveLink from '../components/LiveLink.astro'
 import ProjectMeta from '../components/ProjectMeta.astro'
@@ -13,13 +14,10 @@ interface Props {
   lang: Lang
 }
 
-const HERO_WEIGHTS = [300, 900]
-
 const { lang } = Astro.props
 const { bio, career, profile, resume, skills, ui } = resolve(site, lang)
 const projects = await getProjects()
 const fullName = `${profile.firstname} ${profile.lastname}`
-const heroLines = [profile.firstname, profile.lastname].map((name, index) => ({ letters: [...name.toUpperCase()], weight: HERO_WEIGHTS[index] }))
 
 const knowsAbout = [...skills.tech, ...skills.ai, ...skills.product]
   .flatMap((skill) => skill.split(' / '))
@@ -56,13 +54,7 @@ const jsonLd = {
 <Site lang={lang} title={ui.meta.home.title} description={ui.meta.home.description} jsonLd={jsonLd}>
   <section class="grid gap-10 border-b pt-12 pb-14 transition-border lg:grid-cols-intro lg:items-end lg:gap-16 lg:pt-18 lg:pb-16" id="hero">
     <div>
-      <h1 class="hero-name text-hero font-bold uppercase lg:text-hero-wide" aria-label={fullName}>
-        {
-          heroLines.map((line) => (
-            <span class="block">{line.letters.map((letter) => <span class="kinetic-letter" aria-hidden="true" style={`--w: ${line.weight}`}>{letter}</span>)}</span>
-          ))
-        }
-      </h1>
+      <HeroName firstname={profile.firstname} lastname={profile.lastname} />
       <p class="mt-6 font-mono text-sm font-medium tracking-wide uppercase" id="profile-role">{profile.shortRole} · {profile.location}</p>
     </div>
     <div>
@@ -114,11 +106,3 @@ const jsonLd = {
     </section>
   </main>
 </Site>
-
-<script>
-  import { initHero } from '../scripts/hero'
-  import { trackEntries } from '../scripts/home'
-
-  initHero()
-  trackEntries()
-</script>

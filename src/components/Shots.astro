@@ -2,13 +2,14 @@
 import { Image } from 'astro:assets'
 import { type Lang, t } from '../i18n'
 import type { Project } from '../projects'
+import ShotViewer from './ShotViewer.astro'
 
 interface Props {
   project: Project
   lang: Lang
   href?: string
-  external?: boolean
   eager?: boolean
+  zoom?: boolean
 }
 
 const LAYOUTS = {
@@ -26,28 +27,38 @@ const LAYOUTS = {
   },
 }
 
-const { project, lang, href, external = false, eager = false } = Astro.props
+const { project, lang, href, eager = false, zoom = false } = Astro.props
 const { format, shots } = project.data
 const { widths, sizes, grid, shot: shotClass } = LAYOUTS[format]
 const Tag = href ? 'a' : 'div'
-const link = href ? { href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) } : {}
+const link = href ? { href } : {}
 const scroller =
   'max-sm:grid-flow-col max-sm:grid-cols-none max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:scrollbar-none'
 ---
 
 <Tag class:list={['grid gap-4 self-start', grid, scroller]} {...link}>
   {
-    shots.map((shot) => (
-      <Image
-        class:list={['w-full border transition-border max-sm:snap-start', shotClass]}
-        src={shot.src}
-        alt={t(shot.alt, lang)}
-        widths={widths}
-        sizes={sizes}
-        quality={86}
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
-      />
-    ))
+    shots.map((shot) => {
+      const image = (
+        <Image
+          class:list={['w-full border transition-border', shotClass, !zoom && 'max-sm:snap-start']}
+          src={shot.src}
+          alt={t(shot.alt, lang)}
+          widths={widths}
+          sizes={sizes}
+          quality={86}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      )
+      return zoom ? (
+        <button class:list={['block cursor-zoom-in max-sm:snap-start', shotClass]} type="button" aria-haspopup="dialog" data-viewer-open>
+          {image}
+        </button>
+      ) : (
+        image
+      )
+    })
   }
 </Tag>
+{zoom && <ShotViewer project={project} lang={lang} />}

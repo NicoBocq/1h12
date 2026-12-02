@@ -1,0 +1,209 @@
+---
+import { Image } from 'astro:assets'
+import { site } from '../data/site'
+import { type Lang, resolve, t } from '../i18n'
+import type { Project } from '../projects'
+import TextLink from './TextLink.astro'
+
+interface Props {
+  project: Project
+  lang: Lang
+}
+
+const LAYOUTS = {
+  phone: { widths: [540, 780], sizes: '46vh', shot: 'rounded-3xl' },
+  wide: { widths: [800, 1600], sizes: '100vw', shot: '' },
+}
+
+const { project, lang } = Astro.props
+const { format, shots, title } = project.data
+const { widths, sizes, shot: shotClass } = LAYOUTS[format]
+const labels = resolve(site.ui.viewer, lang)
+const stepClass =
+  'flex size-8 cursor-pointer items-center justify-center text-foreground transition-colors duration-200 aria-disabled:pointer-events-none aria-disabled:opacity-35 mouse:hover:text-accent'
+---
+
+<dialog class="inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden bg-background text-foreground" id="shotViewer" aria-label={title}>
+  <div class="pointer-events-none absolute inset-x-0 top-0 flex h-14 items-center justify-between px-6 font-mono text-xs tracking-wide max-sm:px-4">
+    <div class="pointer-events-auto -ml-2 flex items-center gap-1">
+      {
+        shots.length > 1 && (
+          <>
+            <button class={stepClass} type="button" aria-label={labels.previous} data-viewer-step="-1">
+              <svg class="size-4 fill-none stroke-current" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M10 3 5 8l5 5" stroke-width="1.5" />
+              </svg>
+            </button>
+            <span class="min-w-10 text-center tabular-nums" data-viewer-count>
+              1 / {shots.length}
+            </span>
+            <button class={stepClass} type="button" aria-label={labels.next} data-viewer-step="1">
+              <svg class="size-4 fill-none stroke-current" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m6 3 5 5-5 5" stroke-width="1.5" />
+              </svg>
+            </button>
+          </>
+        )
+      }
+    </div>
+    <TextLink as="button" class="pointer-events-auto" type="button" autofocus data-viewer-close>{labels.close}</TextLink>
+  </div>
+  <div class="flex h-full cursor-zoom-out touch-pan-x touch-pinch-zoom snap-x snap-mandatory overflow-x-auto overscroll-contain scrollbar-none" data-viewer-track>
+    {
+      shots.map((shot) => (
+        <div class="flex h-full w-full shrink-0 snap-center flex-col justify-center-safe px-6 pt-14 pb-6 max-sm:px-4">
+          <figure class="mx-auto w-fit max-w-full">
+            <Image
+              class:list={['block h-auto max-h-zoom w-auto max-w-full border bg-cover', shotClass]}
+              src={shot.src}
+              alt={t(shot.alt, lang)}
+              widths={widths}
+              sizes={sizes}
+              quality={86}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="mt-3 w-0 min-w-full font-mono text-xs tracking-wide text-muted" aria-hidden="true">
+              {t(shot.alt, lang)}
+            </figcaption>
+          </figure>
+        </div>
+      ))
+    }
+  </div>
+</dialog>
+
+<script>
+  const TRANSITION_NAME = 'shot'
+  const SWIPE_CLOSE_DISTANCE = 56
+
+  const viewer = document.getElementById('shotViewer')
+  const track = viewer?.querySelector<HTMLElement>('[data-viewer-track]')
+  const thumbs = [...document.querySelectorAll<HTMLButtonElement>('[data-viewer-open]')]
+
+  if (viewer instanceof HTMLDialogElement && track && thumbs.length) {
+    const previews = thumbs.map((thumb) => thumb.querySelector('img'))
+    const images = [...track.querySelectorAll('img')]
+    const counter = viewer.querySelector('[data-viewer-count]')
+    const steps = [...viewer.querySelectorAll<HTMLButtonElement>('[data-viewer-step]')]
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+    let named: HTMLElement | null = null
+    let runs = 0
+    let touchStart: number | null = null
+
+    const clamp = (index: number) => Math.min(images.length - 1, Math.max(0, index))
+    const current = () => clamp(Math.round(track.scrollLeft / track.clientWidth))
+
+    const name = (element: HTMLElement | null) => {
+      named?.style.removeProperty('view-transition-name')
+      element?.style.setProperty('view-transition-name', TRANSITION_NAME)
+      named = element
+    }
+
+    const morph = (from: HTMLElement | null, to: HTMLElement | null, change: () => void) => {
+      if (!('startViewTransition' in document) || reducedMotion.matches) {
+        change()
+        return
+      }
+      const run = ++runs
+      name(from)
+      const transition = document.startViewTransition(() => {
+        change()
+        name(to)
+      })
+      const settle = () => {
+        if (run === runs) name(null)
+      }
+      transition.ready.catch(() => undefined)
+      transition.finished.then(settle, settle)
+    }
+
+    const prime = (index: number) => {
+      const image = images[index]
+      if (!image) return
+      const preview = previews[index]?.currentSrc
+      if (preview) image.style.backgroundImage = `url("${preview}")`
+      image.loading = 'eager'
+    }
+
+    const sync = () => {
+      const index = current()
+      if (counter) counter.textContent = `${index + 1} / ${images.length}`
+      for (const button of steps) {
+        const target = index + Number(button.dataset.viewerStep)
+        button.setAttribute('aria-disabled', String(target < 0 || target >= images.length))
+      }
+    }
+
+    const open = (index: number) => {
+      prime(index)
+      morph(previews[index] ?? null, images[index] ?? null, () => {
+        viewer.showModal()
+        track.scrollTo({ left: index * track.clientWidth, behavior: 'instant' })
+        sync()
+      })
+    }
+
+    const close = () => {
+      if (!viewer.open) return
+      const index = current()
+      const thumb = thumbs[index]
+      morph(images[index] ?? null, previews[index] ?? null, () => {
+        viewer.close()
+        thumb?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+        thumb?.focus({ preventScroll: true })
+      })
+    }
+
+    const step = (delta: number) => {
+      const index = clamp(current() + delta)
+      prime(index)
+      track.scrollTo({ left: index * track.clientWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' })
+    }
+
+    thumbs.forEach((thumb, index) => {
+      thumb.addEventListener('click', () => open(index))
+      thumb.addEventListener('pointerenter', () => prime(index))
+      thumb.addEventListener('focus', () => prime(index))
+    })
+
+    for (const button of steps) button.addEventListener('click', () => step(Number(button.dataset.viewerStep)))
+
+    viewer.querySelector('[data-viewer-close]')?.addEventListener('click', close)
+    track.addEventListener('click', close)
+    track.addEventListener('scroll', sync, { passive: true })
+
+    viewer.addEventListener('cancel', (event) => {
+      event.preventDefault()
+      close()
+    })
+
+    viewer.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') step(-1)
+      if (event.key === 'ArrowRight') step(1)
+    })
+
+    viewer.addEventListener(
+      'wheel',
+      (event) => {
+        if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) close()
+      },
+      { passive: true },
+    )
+
+    track.addEventListener('pointerdown', (event) => {
+      touchStart = event.pointerType === 'touch' ? event.clientY : null
+    })
+
+    track.addEventListener('pointermove', (event) => {
+      if (touchStart === null || Math.abs(event.clientY - touchStart) < SWIPE_CLOSE_DISTANCE) return
+      touchStart = null
+      close()
+    })
+
+    track.addEventListener('pointercancel', () => {
+      touchStart = null
+    })
+  }
+</script>

@@ -15,7 +15,6 @@ const projects = defineCollection({
       stack: z.array(z.string()),
       year: z.string(),
       date: z.string().regex(/^\d{4}-\d{2}$/),
-      status: z.enum(['live', 'soon']),
       category: localized,
       pitch: localized,
       question: localized,

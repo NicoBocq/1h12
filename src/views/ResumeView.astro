@@ -78,13 +78,12 @@ const toolsClass = 'flex h-10 items-center gap-5 bg-background px-3 max-md:bg-tr
 
   <ResumeSection title={ui.resume.projects}>
     <div id="projects-list">
-      <p class="mb-5 text-doc text-muted">{ui.resume.projectsIntro}</p>
       <div class="grid grid-cols-2 gap-x-10 gap-y-6 not-print:max-md:grid-cols-1">
         {
           projects.map((project) => {
-            const { title, link, host, year, stack, status } = project.data
+            const { title, link, host, year, stack } = project.data
             return (
-              <ResumeEntry title={title} href={link} meta={`${year} | ${link ? host : `${host} (${ui.work[status].toLowerCase()})`}`}>
+              <ResumeEntry title={title} href={link} meta={`${year} | ${host}`}>
                 <p class="mb-2 text-doc text-foreground/80">{t(project.data.pitch, lang)}</p>
                 <span class="mt-1.5 block font-mono text-xs text-muted">{stack.join(' · ')}</span>
               </ResumeEntry>
@@ -124,9 +123,9 @@ const toolsClass = 'flex h-10 items-center gap-5 bg-background px-3 max-md:bg-tr
 </Base>
 
 <script>
-  import { fillEmailLinks } from '../scripts/email'
-  import { bindLangToggle } from '../scripts/lang'
-
-  fillEmailLinks()
-  bindLangToggle()
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-email-user]')) {
+    const email = `${link.dataset.emailUser}@${link.dataset.emailDomain}`
+    link.href = `mailto:${email}`
+    link.textContent = email
+  }
 </script>

@@ -22,7 +22,7 @@ const next = projects[(index + 1) % projects.length]
 if (!project || !next) throw new Error(`Unknown project: ${slug}`)
 
 const labels = resolve(site.ui.work, lang)
-const { title, link, models, ogImage } = project.data
+const { title, models, ogImage } = project.data
 const pitch = t(project.data.pitch, lang)
 const story = resolve(project.data.story, lang)
 ---
@@ -35,7 +35,7 @@ const story = resolve(project.data.story, lang)
     <div class="mt-8 mb-16 grid gap-12 xl:grid-cols-feature xl:items-start xl:gap-14">
       <div>
         <p class="mb-10 max-w-lede text-lede">{pitch}</p>
-        <Shots project={project} lang={lang} href={link} external eager />
+        <Shots project={project} lang={lang} zoom eager />
       </div>
       <div class="grid gap-10">
         <section>
