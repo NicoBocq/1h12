@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!public", "!.claude", "!bun.lock"]
+    "includes": ["**", "!brand", "!public", "!.claude", "!bun.lock"]
   },
   "formatter": {
     "enabled": true,

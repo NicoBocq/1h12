@@ -1,0 +1,37 @@
+<!-- Badge footer « 1h12 » — à poser dans le footer de chaque projet.
+     Autonome : le SVG hérite de la couleur du texte ambiant (currentColor),
+     le lien ramène vers 1h12.com. Adapter la classe/le style au projet. -->
+
+<a href="https://1h12.com" class="badge-1h12" title="1h12 — Nicolas Bocquet">
+  <svg viewBox="0 0 100 100" width="16" height="16" aria-hidden="true">
+    <defs>
+      <mask id="badge-1h12-cut">
+        <rect width="100" height="100" fill="#fff" />
+        <line x1="50" y1="53" x2="61.8" y2="36.8" stroke="#000" stroke-width="10" stroke-linecap="round" />
+        <line x1="50" y1="53" x2="78.5" y2="43.7" stroke="#000" stroke-width="10" stroke-linecap="round" />
+        <circle cx="50" cy="53" r="6" fill="#000" />
+      </mask>
+    </defs>
+    <rect width="100" height="100" rx="22" fill="currentColor" mask="url(#badge-1h12-cut)" />
+  </svg>
+  1h12
+</a>
+
+<style>
+  .badge-1h12 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--brand-font-wordmark, 'Space Grotesk', system-ui, sans-serif);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: inherit;
+    opacity: 0.6;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .badge-1h12:hover {
+    opacity: 1;
+  }
+</style>

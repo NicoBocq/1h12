@@ -32,6 +32,7 @@ TypeScript is pinned to version 6 because `astro check` does not support TypeScr
 - Client-side JavaScript lives in a `<script>` at the end of the component that owns the markup: `ThemeToggle`, `LangSwitch`, `Footer` (email copy), `Topbar` (bar height, scroll-spy menu, logo animation), `Kinetic` (letter waves), `ShotViewer` (capture zoom) and `ResumeView` (email link). There is no shared scripts folder.
 - `src/styles/`: `global.css` is the Tailwind entry, imported once by `Base.astro`: design tokens in `@theme`, the dark palette, base rules and a few named utilities. `resume.css` only holds the print page geometry. `fonts.css` declares the two font faces. See Styling below.
 - `public/`: served as-is. Holds the Open Graph images, the icons (`favicon.ico` and `apple-touch-icon.png` at the root, `img/favicon.svg`, all taken from the brand kit) and the two resume PDFs.
+- `brand/`: the 1h12 brand kit, the reference for every `*.1h12.com` project, which copies what it uses. `BRAND.md` is the spec, written in French. It is not part of the build: nothing in it is served, and it is kept out of the Docker image and of Biome. The site keeps copies of the files it serves; `brand/README.md` lists them, so a change to the kit and to its copies goes in the same commit.
 
 ## Styling
 
@@ -67,7 +68,7 @@ Tailwind CSS v4 through `@tailwindcss/vite`. Styles are utility classes in the m
 - The email address never appears in plain text in the generated HTML. It is assembled in the browser from `data-*` attributes, in the footer and on the resume. Keep it out of static markup and JSON-LD. The resume PDFs are the one place where it is written out.
 - The resume is offered as a downloaded PDF, one file per language, named in `RESUME_PDF` in `src/i18n.ts` and committed in `public/`. `bun run pdf` (`scripts/resume-pdf.ts`) builds the site, prints both resume pages with headless Chrome and writes the files only if each one is exactly two A4 pages. Nicolas runs that command himself: after a change to the resume content, its classes, `resume.css` or a type token it uses, tell him the PDFs are out of date instead of regenerating them.
 - A visitor on an English URL is sent to the French one when the browser is in French or a previous choice was stored. `?lang=fr` and `?lang=en` force a language, which keeps old links working.
-- Brand rules: the accent `#e3000f` is only for hover and active states, and the mark always sits in its tile. The brand kit lives in the `1h12-brand` repository.
+- Brand rules: the accent `#e3000f` is only for hover and active states, and the mark always sits in its tile. The brand kit lives in `brand/`.
 
 ## Deployment
 

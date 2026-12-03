@@ -33,7 +33,8 @@ The `Dockerfile` builds the site with Bun and serves `dist/` with nginx on port 
 - `src/pages/`: one thin file per route and per language
 - `src/components/`, `src/layouts/`: shared markup and page shell
 - `src/styles/`: Tailwind entry with the design tokens, resume print rules, fonts
-- `public/`: files served as-is, including redirects from the former `.html` addresses
+- `public/`: files served as-is (icons, Open Graph images, resume PDFs)
+- `brand/`: the 1h12 brand kit shared with the other `*.1h12.com` projects, not part of the build
 
 ## License
 
