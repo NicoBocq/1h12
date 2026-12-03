@@ -23,10 +23,13 @@ const lines = [
 ] as const
 ---
 
-<h1 class="group/wave text-hero uppercase lg:text-hero-wide" aria-label={`${firstname} ${lastname}`} data-wave data-running>
+<h1 class="group/wave text-hero uppercase lg:text-hero-wide" aria-label={`${firstname} ${lastname}`} data-wave>
   {
-    lines.map((line) => (
-      <span class:list={['block', line.weight]}><Kinetic text={line.text} variant={line.variant} delays={[...line.delays]} /></span>
+    lines.map((line, index) => (
+      <>
+        {index > 0 && ' '}
+        <span class:list={['block', line.weight]}><Kinetic text={line.text} variant={line.variant} delays={[...line.delays]} /></span>
+      </>
     ))
   }
 </h1>

@@ -26,21 +26,17 @@ const { text, variant, delays } = Astro.props
 <script>
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
-  function release(host: HTMLElement) {
+  function run(host: HTMLElement) {
+    if (host.hasAttribute('data-running')) return
+    host.setAttribute('data-running', '')
     const waves = host.getAnimations({ subtree: true }).filter((animation) => animation instanceof CSSAnimation)
     Promise.allSettled(waves.map((wave) => wave.finished)).then(() => host.removeAttribute('data-running'))
   }
 
-  function run(host: HTMLElement) {
-    if (host.hasAttribute('data-running')) return
-    host.setAttribute('data-running', '')
-    release(host)
-  }
-
-  for (const host of document.querySelectorAll<HTMLElement>('[data-wave]')) {
-    if (host.hasAttribute('data-running')) release(host)
-    if (!canHover) continue
-    const triggers = host.dataset.wave === 'links' ? [...host.querySelectorAll('a')] : [host]
-    for (const trigger of triggers) trigger.addEventListener('mouseenter', () => run(host))
+  if (canHover) {
+    for (const host of document.querySelectorAll<HTMLElement>('[data-wave]')) {
+      const triggers = host.dataset.wave === 'links' ? [...host.querySelectorAll('a')] : [host]
+      for (const trigger of triggers) trigger.addEventListener('mouseenter', () => run(host))
+    }
   }
 </script>
