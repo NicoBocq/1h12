@@ -81,9 +81,9 @@
       "en": "Back",
       "fr": "Retour"
     },
-    "print": {
-      "en": "Print / Save as PDF",
-      "fr": "Imprimer / PDF"
+    "download": {
+      "en": "Download PDF",
+      "fr": "Télécharger le PDF"
     },
     "resume": {
       "en": "RESUME",

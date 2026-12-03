@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "pdf": "bun scripts/resume-pdf.ts",
     "lint": "biome check .",
     "format": "biome check --write .",
     "prepare": "husky"

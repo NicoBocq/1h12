@@ -13,6 +13,7 @@ Personal site at [1h12.com](https://1h12.com): side projects on the home page, o
 - `bun run build`: static site in `dist/`
 - `bun run check`: `astro check`, types in `.astro` and `.ts` files
 - `bun run lint` / `bun run format`: Biome
+- `bun run pdf`: regenerates the two resume PDFs in `public/` (needs Chrome on the machine, `CHROME_PATH` overrides its location)
 
 Bun only. A husky pre-commit hook runs lint-staged with Biome.
 
@@ -30,7 +31,7 @@ TypeScript is pinned to version 6 because `astro check` does not support TypeScr
 - `src/components/`: `Topbar`, `Footer`, `HeroName` (the kinetic home name), `Shots` (capture gallery), `ShotViewer` (the zoomed captures, rendered by `Shots` when it gets the `zoom` prop), `ProjectMeta`, `LiveLink`, `Mark`, `TextLink` (the one underlined link), `Label`, `LangSwitch` and `ThemeToggle` (language and theme controls), and `ResumeSection` / `ResumeEntry` for the resume.
 - Client-side JavaScript lives in a `<script>` at the end of the component that owns the markup: `ThemeToggle`, `LangSwitch`, `Footer` (email copy), `Topbar` (bar height, scroll-spy menu, logo animation), `HeroName` (kinetic letters), `ShotViewer` (capture zoom) and `ResumeView` (email link). There is no shared scripts folder.
 - `src/styles/`: `global.css` is the Tailwind entry, imported once by `Base.astro`: design tokens in `@theme`, the dark palette, base rules and a few named utilities. `resume.css` only holds the print page geometry. `fonts.css` declares the two font faces. See Styling below.
-- `public/`: served as-is. Holds the Open Graph images and the redirect pages for the former `.html` addresses.
+- `public/`: served as-is. Holds the Open Graph images, the redirect pages for the former `.html` addresses and the two resume PDFs.
 
 ## Styling
 
@@ -46,13 +47,13 @@ Tailwind CSS v4 through `@tailwindcss/vite`. Styles are utility classes in the m
 - **Spacing**: the default Tailwind scale. Values with no scale are named once in `global.css` instead of being written as arbitrary values: text measures (`max-w-tagline`, `max-w-lede`, `max-w-story`…), `max-w-site`, `max-w-a4`, grid templates (`grid-cols-intro`, `grid-cols-feature`, `grid-cols-skills`, `grid-cols-resume-foot`), `auto-cols-phone` / `auto-cols-wide`, `max-h-zoom`, `transition-border`, `scrollbar-none`.
 - **Variants**: `dark:` follows `data-theme`, `mouse:` applies only with a hover-capable fine pointer, `is-active:` matches the class the scroll-spy script toggles.
 - **Transitions** default to 300ms `ease`. Elements with a border use `transition-border`, so the border fades with the theme without slowing the text colour inherited from `<body>`.
-- **Links**: every underlined link is `TextLink`, built with cva, with `variant` `solid` (always underlined, accent on hover), `reveal` (topbar menu) or `hairline` (footer). `as="button"` gives a button the same look (the resume print action).
+- **Links**: every underlined link is `TextLink`, built with cva, with `variant` `solid` (always underlined, accent on hover), `reveal` (topbar menu) or `hairline` (footer). `as="button"` gives a button the same look (the close action of the capture viewer).
 - **Script hooks**: the classes `entry`, `hero-name`, `kinetic-letter` and `is-active` are read or toggled by those component scripts (`entry`, set in `HomeView`, is read by the `Topbar` scroll-spy). Keep them when editing the markup.
 - **Logo animation**: hovering the topbar logo sets `data-running` on the link (`id="logo"`, class `group/logo`); the two hands of `Mark` then run `animate-hand-hour` (one turn) and `animate-hand-minute` (three turns), both defined in `@theme`, and land back on 1h12. The `Topbar` script removes the attribute on `animationend`, so the run finishes even when the pointer leaves. It only plays with a mouse and without reduced motion. The hands are drawn from the pivot inside a translated group, which is what makes them rotate around it; keep the 1h12 geometry and add no third hand, the mark is too small for one.
 - **Name animation**: on load, the weight wave of `HeroName` goes once around the name clockwise, the first line left to right and the second right to left, slow at both ends, over about the same 1.4s as the logo hands, which it echoes. Each letter swings to the opposite weight and comes back. The pointer-following weight is separate and unchanged.
 - **Capture zoom**: on a project page the captures are buttons that open `ShotViewer`, a full-screen `<dialog>`. The image grows from its thumbnail through the View Transitions API, under the transition name `shot`, whose timing is set by `::view-transition-group(shot)` in `global.css`. Without the API or with reduced motion it opens with no animation. On the home page the captures stay a link to the project page.
 - **Class detection**: Tailwind only scans `src/components`, `src/layouts`, `src/views` and `src/pages` (`source(none)` plus `@source`). A class written anywhere else is not generated.
-- **Resume print**: `resume.css` sets `@page` with zero margin, a 13.5px root font size and the per-page padding cloned on `<body>`. Everything else is `print:` utilities. Sizes in rem therefore shrink in print.
+- **Resume print**: `resume.css` sets `@page` with zero margin, a 13.5px root font size and the per-page padding cloned on `<body>`. Everything else is `print:` utilities. Sizes in rem therefore shrink in print. These print styles are what `bun run pdf` renders.
 
 ## Conventions
 
@@ -60,8 +61,8 @@ Tailwind CSS v4 through `@tailwindcss/vite`. Styles are utility classes in the m
 - French typography is automatic: write plain spaces, `t()` and `resolve()` insert non-breaking spaces before `? ! : ; »` and after `«`.
 - Adding a project takes one JSON file in `src/content/projects/`, its captures in `src/assets/work/` and an Open Graph image in `public/img/work/`. Pages, menu, resume list and sitemap follow from it.
 - Captures: `"format": "phone"` expects three 780×1688 screenshots shown side by side; `"format": "wide"` expects 1600×1000 ones shown two per row.
-- The email address never appears in plain text in the generated HTML. It is assembled in the browser from `data-*` attributes, in the footer and on the resume. Keep it out of static markup and JSON-LD.
-- The resume must print on two A4 pages. Check the PDF after changing its content, its classes, `resume.css` or a type token it uses.
+- The email address never appears in plain text in the generated HTML. It is assembled in the browser from `data-*` attributes, in the footer and on the resume. Keep it out of static markup and JSON-LD. The resume PDFs are the one place where it is written out.
+- The resume is offered as a downloaded PDF, one file per language, named in `RESUME_PDF` in `src/i18n.ts` and committed in `public/`. `bun run pdf` (`scripts/resume-pdf.ts`) builds the site, prints both resume pages with headless Chrome and writes the files only if each one is exactly two A4 pages. Nicolas runs that command himself: after a change to the resume content, its classes, `resume.css` or a type token it uses, tell him the PDFs are out of date instead of regenerating them.
 - A visitor on an English URL is sent to the French one when the browser is in French or a previous choice was stored. `?lang=fr` and `?lang=en` force a language, which keeps old links working.
 - Brand rules: the accent `#e3000f` is only for hover and active states, and the mark always sits in its tile. The brand kit lives in the `1h12-brand` repository.
 

@@ -30,6 +30,8 @@ export function resolve<T>(data: T, lang: Lang): Resolved<T> {
   return data as Resolved<T>
 }
 
+export const RESUME_PDF: Localized = { en: 'nicolas-bocquet-resume.pdf', fr: 'nicolas-bocquet-cv.pdf' }
+
 export const otherLang = (lang: Lang): Lang => (lang === 'fr' ? 'en' : 'fr')
 
 export function path(lang: Lang, route = ''): string {

@@ -6,7 +6,7 @@ import ResumeEntry from '../components/ResumeEntry.astro'
 import ResumeSection from '../components/ResumeSection.astro'
 import TextLink from '../components/TextLink.astro'
 import { site } from '../data/site'
-import { type Lang, path, resolve, t } from '../i18n'
+import { type Lang, path, RESUME_PDF, resolve, t } from '../i18n'
 import Base from '../layouts/Base.astro'
 import { getProjects } from '../projects'
 import '../styles/resume.css'
@@ -36,7 +36,7 @@ const toolsClass = 'flex h-10 items-center gap-5 bg-background px-3 max-md:bg-tr
     </div>
     <div class={toolsClass}>
       <LangSwitch lang={lang} route="resume" />
-      <TextLink as="button" type="button" onclick="window.print()">{ui.nav.print}</TextLink>
+      <TextLink href={`/${RESUME_PDF[lang]}`} download>{ui.nav.download}</TextLink>
     </div>
   </div>
 

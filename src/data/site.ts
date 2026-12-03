@@ -46,7 +46,7 @@ const schema = z.strictObject({
     work: z.record(z.enum(['idea', 'iterations', 'stake', 'read', 'all', 'next']), localized),
     resume: z.record(z.enum(['about', 'experience', 'skills', 'projects', 'teaching', 'education', 'languages']), localized),
     skillLabels: z.strictObject({ product: localized, ai: localized, tech: z.string() }),
-    nav: z.record(z.enum(['back', 'print', 'resume', 'fullResume']), localized),
+    nav: z.record(z.enum(['back', 'download', 'resume', 'fullResume']), localized),
     viewer: z.record(z.enum(['close', 'previous', 'next']), localized),
     meta: z.strictObject({
       home: z.strictObject({ title: z.string(), description: localized }),
