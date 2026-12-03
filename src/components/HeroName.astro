@@ -25,7 +25,7 @@ const lines = [firstname, lastname].map((name, index) => ({ letters: [...name.to
   const HEAVY_THRESHOLD = 600
   const RADIUS = 340
   const EASE = 0.2
-  const WAVE_STAGGER = 70
+  const WAVE_DURATION = 1400
   const WAVE_HOLD = 220
   const REAL_MOVE_DISTANCE = 8
 
@@ -39,6 +39,11 @@ const lines = [firstname, lastname].map((name, index) => ({ letters: [...name.to
   interface Point {
     x: number
     y: number
+  }
+
+  function waveDelay(position: number) {
+    const eased = position < 0.5 ? Math.sqrt(position / 2) : 1 - Math.sqrt((1 - position) / 2)
+    return eased * (WAVE_DURATION - WAVE_HOLD)
   }
 
   function animate() {
@@ -81,23 +86,27 @@ const lines = [firstname, lastname].map((name, index) => ({ letters: [...name.to
       introTimers = []
     }
 
-    letters.forEach((letter, index) => {
+    const lines = [...document.querySelectorAll<HTMLElement>('.hero-name > span')]
+    const clockwise = lines.flatMap((line, index) => {
+      const row = letters.filter((letter) => letter.el.parentElement === line)
+      return index % 2 ? row.reverse() : row
+    })
+
+    clockwise.forEach((letter, index) => {
       const peak = letter.neutral >= HEAVY_THRESHOLD ? MIN_WEIGHT : MAX_WEIGHT
+      const delay = waveDelay((index + 0.5) / clockwise.length)
       introTimers.push(
         window.setTimeout(() => {
           letter.target = peak
           start()
-        }, index * WAVE_STAGGER),
+        }, delay),
       )
       introTimers.push(
-        window.setTimeout(
-          () => {
-            letter.target = letter.neutral
-            start()
-            if (index === letters.length - 1) introActive = false
-          },
-          index * WAVE_STAGGER + WAVE_HOLD,
-        ),
+        window.setTimeout(() => {
+          letter.target = letter.neutral
+          start()
+          if (index === clockwise.length - 1) introActive = false
+        }, delay + WAVE_HOLD),
       )
     })
 

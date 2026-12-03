@@ -28,7 +28,7 @@ TypeScript is pinned to version 6 because `astro check` does not support TypeScr
 - `src/pages/`: thin files only, one per route and per language (`pages/x.astro` and `pages/fr/x.astro`), each rendering a view. `sitemap.xml.ts` generates the sitemap.
 - `src/layouts/Base.astro`: the single `<head>` (meta, Open Graph, canonical, hreflang), the language redirect and the theme init. `Site.astro` adds the topbar and the footer.
 - `src/components/`: `Topbar`, `Footer`, `HeroName` (the kinetic home name), `Shots` (capture gallery), `ShotViewer` (the zoomed captures, rendered by `Shots` when it gets the `zoom` prop), `ProjectMeta`, `LiveLink`, `Mark`, `TextLink` (the one underlined link), `Label`, `LangSwitch` and `ThemeToggle` (language and theme controls), and `ResumeSection` / `ResumeEntry` for the resume.
-- Client-side JavaScript lives in a `<script>` at the end of the component that owns the markup: `ThemeToggle`, `LangSwitch`, `Footer` (email copy), `Topbar` (bar height, scroll-spy menu), `HeroName` (kinetic letters), `ShotViewer` (capture zoom) and `ResumeView` (email link). There is no shared scripts folder.
+- Client-side JavaScript lives in a `<script>` at the end of the component that owns the markup: `ThemeToggle`, `LangSwitch`, `Footer` (email copy), `Topbar` (bar height, scroll-spy menu, logo animation), `HeroName` (kinetic letters), `ShotViewer` (capture zoom) and `ResumeView` (email link). There is no shared scripts folder.
 - `src/styles/`: `global.css` is the Tailwind entry, imported once by `Base.astro`: design tokens in `@theme`, the dark palette, base rules and a few named utilities. `resume.css` only holds the print page geometry. `fonts.css` declares the two font faces. See Styling below.
 - `public/`: served as-is. Holds the Open Graph images and the redirect pages for the former `.html` addresses.
 
@@ -48,6 +48,8 @@ Tailwind CSS v4 through `@tailwindcss/vite`. Styles are utility classes in the m
 - **Transitions** default to 300ms `ease`. Elements with a border use `transition-border`, so the border fades with the theme without slowing the text colour inherited from `<body>`.
 - **Links**: every underlined link is `TextLink`, built with cva, with `variant` `solid` (always underlined, accent on hover), `reveal` (topbar menu) or `hairline` (footer). `as="button"` gives a button the same look (the resume print action).
 - **Script hooks**: the classes `entry`, `hero-name`, `kinetic-letter` and `is-active` are read or toggled by those component scripts (`entry`, set in `HomeView`, is read by the `Topbar` scroll-spy). Keep them when editing the markup.
+- **Logo animation**: hovering the topbar logo sets `data-running` on the link (`id="logo"`, class `group/logo`); the two hands of `Mark` then run `animate-hand-hour` (one turn) and `animate-hand-minute` (three turns), both defined in `@theme`, and land back on 1h12. The `Topbar` script removes the attribute on `animationend`, so the run finishes even when the pointer leaves. It only plays with a mouse and without reduced motion. The hands are drawn from the pivot inside a translated group, which is what makes them rotate around it; keep the 1h12 geometry and add no third hand, the mark is too small for one.
+- **Name animation**: on load, the weight wave of `HeroName` goes once around the name clockwise, the first line left to right and the second right to left, slow at both ends, over about the same 1.4s as the logo hands, which it echoes. Each letter swings to the opposite weight and comes back. The pointer-following weight is separate and unchanged.
 - **Capture zoom**: on a project page the captures are buttons that open `ShotViewer`, a full-screen `<dialog>`. The image grows from its thumbnail through the View Transitions API, under the transition name `shot`, whose timing is set by `::view-transition-group(shot)` in `global.css`. Without the API or with reduced motion it opens with no animation. On the home page the captures stay a link to the project page.
 - **Class detection**: Tailwind only scans `src/components`, `src/layouts`, `src/views` and `src/pages` (`source(none)` plus `@source`). A class written anywhere else is not generated.
 - **Resume print**: `resume.css` sets `@page` with zero margin, a 13.5px root font size and the per-page padding cloned on `<body>`. Everything else is `print:` utilities. Sizes in rem therefore shrink in print.
@@ -61,7 +63,7 @@ Tailwind CSS v4 through `@tailwindcss/vite`. Styles are utility classes in the m
 - The email address never appears in plain text in the generated HTML. It is assembled in the browser from `data-*` attributes, in the footer and on the resume. Keep it out of static markup and JSON-LD.
 - The resume must print on two A4 pages. Check the PDF after changing its content, its classes, `resume.css` or a type token it uses.
 - A visitor on an English URL is sent to the French one when the browser is in French or a previous choice was stored. `?lang=fr` and `?lang=en` force a language, which keeps old links working.
-- Brand rules: the accent `#e8402a` is only for hover and active states, and the mark always sits in its tile. The brand kit lives in the `1h12-brand` repository.
+- Brand rules: the accent `#e3000f` is only for hover and active states, and the mark always sits in its tile. The brand kit lives in the `1h12-brand` repository.
 
 ## Deployment
 

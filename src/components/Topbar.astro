@@ -25,7 +25,7 @@ const resumeClass =
 ---
 
 <header class="sticky top-0 z-10 flex flex-wrap items-center gap-x-10 border-b bg-background py-5 transition-colors max-lg:pb-0 max-md:pt-4" id="topbar">
-  <a class="mr-auto flex items-center gap-2 font-mono text-xl font-bold tracking-tight text-foreground max-md:text-lg" href={path(lang)} aria-label="1h12, Nicolas Bocquet"><Mark class="size-5.5 max-md:size-5" />1h12</a>
+  <a class="group/logo mr-auto flex items-center gap-2 font-mono text-xl font-bold tracking-tight text-foreground max-md:text-lg" href={path(lang)} id="logo" aria-label="1h12, Nicolas Bocquet"><Mark class="size-5.5 max-md:size-5" />1h12</a>
   <nav class={navClass} id="siteNav" aria-label="Projects">
     {
       projects.map((project) =>
@@ -47,6 +47,7 @@ const resumeClass =
 <script>
   const topbar = document.getElementById('topbar')
   const menu = document.getElementById('siteNav')
+  const logo = document.getElementById('logo')
 
   function measure() {
     if (topbar) document.documentElement.style.setProperty('--topbar-h', `${topbar.offsetHeight}px`)
@@ -94,7 +95,13 @@ const resumeClass =
     for (const entry of entries) observer.observe(entry)
   }
 
+  function runClock(link: HTMLElement) {
+    link.addEventListener('mouseenter', () => link.setAttribute('data-running', ''))
+    link.addEventListener('animationend', () => link.removeAttribute('data-running'))
+  }
+
   measure()
   window.addEventListener('resize', measure, { passive: true })
   if (menu) trackEntries(menu)
+  if (logo) runClock(logo)
 </script>

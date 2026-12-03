@@ -16,7 +16,7 @@
   --color-foreground: #000000;
   --color-border: #000000;
   --color-muted: #555555;
-  --color-accent: #e8402a;
+  --color-accent: #e3000f;
 
   --font-*: initial;
   --font-sans: "Inter", sans-serif;
@@ -83,6 +83,27 @@
 
   --default-transition-duration: 300ms;
   --default-transition-timing-function: ease;
+
+  --animate-hand-hour: hand-hour 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-hand-minute: hand-minute 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+
+  @keyframes hand-hour {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes hand-minute {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(1080deg);
+    }
+  }
 }
 
 @layer base {

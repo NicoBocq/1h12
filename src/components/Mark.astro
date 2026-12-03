@@ -4,11 +4,14 @@ interface Props {
 }
 
 const { class: className } = Astro.props
+const hand = 'stroke-background transition-colors'
 ---
 
 <svg class={className} viewBox="0 0 100 100" aria-hidden="true">
   <rect class="fill-foreground transition-colors" width="100" height="100" rx="22"></rect>
-  <line class="stroke-background transition-colors" x1="50" y1="53" x2="61.8" y2="36.8" stroke-width="10" stroke-linecap="round"></line>
-  <line class="stroke-background transition-colors" x1="50" y1="53" x2="78.5" y2="43.7" stroke-width="10" stroke-linecap="round"></line>
-  <circle class="fill-background transition-colors" cx="50" cy="53" r="6"></circle>
+  <g transform="translate(50 53)">
+    <line class:list={[hand, 'motion-safe:mouse:group-data-running/logo:animate-hand-hour']} x2="11.8" y2="-16.2" stroke-width="10" stroke-linecap="round"></line>
+    <line class:list={[hand, 'motion-safe:mouse:group-data-running/logo:animate-hand-minute']} x2="28.5" y2="-9.3" stroke-width="10" stroke-linecap="round"></line>
+    <circle class="fill-background transition-colors" r="6"></circle>
+  </g>
 </svg>
