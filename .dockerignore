@@ -6,6 +6,5 @@ dist
 .env.*
 .claude
 .husky
-branding
 *.log
 .DS_Store
