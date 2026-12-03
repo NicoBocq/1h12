@@ -48,6 +48,7 @@ const schema = z.strictObject({
     skillLabels: z.strictObject({ product: localized, ai: localized, tech: z.string() }),
     nav: z.record(z.enum(['back', 'download', 'resume', 'fullResume']), localized),
     viewer: z.record(z.enum(['close', 'previous', 'next']), localized),
+    notFound: z.strictObject({ title: localized, text: localized }),
     meta: z.strictObject({
       home: z.strictObject({ title: z.string(), description: localized }),
       resume: z.strictObject({ title: localized, description: localized }),

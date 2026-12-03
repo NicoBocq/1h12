@@ -20,14 +20,7 @@ const { bio, career, profile, resume, skills, ui } = resolve(site, lang)
 const projects = await getProjects()
 const fullName = `${profile.firstname} ${profile.lastname}`
 
-const knowsAbout = [...skills.tech, ...skills.ai, ...skills.product]
-  .flatMap((skill) => skill.split(' / '))
-  .map((skill) =>
-    skill
-      .trim()
-      .toLowerCase()
-      .replace(/\b\w/g, (char) => char.toUpperCase()),
-  )
+const knowsAbout = [...skills.tech, ...skills.ai, ...skills.product].flatMap((skill) => skill.split(' / '))
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -37,7 +30,7 @@ const jsonLd = {
   familyName: profile.lastname,
   jobTitle: profile.shortRole,
   description: bio,
-  url: `https://${profile.domain}`,
+  url: `https://${profile.domain}/`,
   address: { '@type': 'PostalAddress', addressLocality: 'Marseille', addressCountry: 'FR' },
   sameAs: ['https://github.com/NicoBocq', 'https://www.linkedin.com/in/bocquetnicolas'],
   knowsAbout,

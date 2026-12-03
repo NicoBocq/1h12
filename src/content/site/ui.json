@@ -108,12 +108,22 @@
       "fr": "Capture suivante"
     }
   },
+  "notFound": {
+    "title": {
+      "en": "Page not found",
+      "fr": "Page introuvable"
+    },
+    "text": {
+      "en": "This page does not exist, or it has moved.",
+      "fr": "Cette page n'existe pas, ou elle a changé d'adresse."
+    }
+  },
   "meta": {
     "home": {
       "title": "Nicolas Bocquet - Product Engineer",
       "description": {
-        "en": "Nicolas Bocquet, product engineer in Marseille. AI finally let me build the side projects I had long put off: games and apps that showed me how far a model, and my own creativity, could go.",
-        "fr": "Nicolas Bocquet, product engineer à Marseille. Grâce à l'IA, j'ai enfin réalisé les projets personnels que je repoussais depuis longtemps : des jeux et des applications qui m'ont permis de voir jusqu'où pouvaient aller un modèle et ma créativité."
+        "en": "Nicolas Bocquet, product engineer in Marseille. I finally built the side projects I kept putting off: games and apps made with AI.",
+        "fr": "Nicolas Bocquet, product engineer à Marseille. J'ai enfin réalisé les projets personnels que je repoussais : des jeux et des applications construits avec l'IA."
       }
     },
     "resume": {

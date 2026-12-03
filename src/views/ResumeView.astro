@@ -19,7 +19,7 @@ const { lang } = Astro.props
 const { bio, method, profile, resume, skills, ui } = resolve(site, lang)
 const projects = await getProjects()
 const [emailUser, emailDomain] = profile.email.split('@')
-const languages = skills.languages.map((language) => `${language.name} (${language.level})`.toUpperCase())
+const languages = skills.languages.map((language) => `${language.name} (${language.level})`)
 const skillRows: [string, string[]][] = [
   [ui.skillLabels.product, skills.product],
   [ui.skillLabels.ai, skills.ai],
@@ -102,7 +102,7 @@ const toolsClass = 'flex h-10 items-center gap-5 bg-background px-3 max-md:bg-tr
         skillRows.map(([label, items]) => (
           <div class="mb-2 grid grid-cols-skills items-baseline gap-x-4 font-mono last:mb-0 not-print:max-md:grid-cols-1 print:break-inside-avoid">
             <strong class="text-sm">{label}</strong>
-            <div class="text-xs text-foreground/80">{items.join(' · ')}</div>
+            <div class="text-xs text-foreground/80 uppercase">{items.join(' · ')}</div>
           </div>
         ))
       }

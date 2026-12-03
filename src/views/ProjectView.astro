@@ -25,10 +25,11 @@ if (!project || !next) throw new Error(`Unknown project: ${slug}`)
 const labels = resolve(site.ui.work, lang)
 const { title, models, ogImage } = project.data
 const pitch = t(project.data.pitch, lang)
+const question = t(project.data.question, lang)
 const story = resolve(project.data.story, lang)
 ---
 
-<Site lang={lang} title={`${title} - Nicolas Bocquet`} description={pitch} route={slug} image={ogImage} ogType="article" current={slug}>
+<Site lang={lang} title={`${title} - Nicolas Bocquet`} description={`${pitch}. ${question}`} route={slug} image={ogImage} ogType="article" current={slug}>
   <main class="pt-12" id="project">
     <TextLink class="mb-12" href={path(lang)}>{labels.all}</TextLink>
     <ProjectMeta project={project} lang={lang} />
@@ -49,7 +50,7 @@ const story = resolve(project.data.story, lang)
         </section>
         <section>
           <Label as="h2" class="mb-4">{`${labels.stake} ${models}`}</Label>
-          <p class="mb-3.5 max-w-question text-question font-bold">{t(project.data.question, lang)}</p>
+          <p class="mb-3.5 max-w-question text-question font-bold">{question}</p>
           <p class="mb-3.5 max-w-story text-lg">{story.bench}</p>
         </section>
         <div class="flex flex-wrap items-baseline gap-x-8 gap-y-3 font-mono text-xs tracking-wide xl:mt-auto">

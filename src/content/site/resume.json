@@ -5,14 +5,14 @@
   },
   "skills": {
     "product": {
-      "en": ["PRODUCT FRAMING", "UX / UI", "DESIGN SYSTEMS", "FIGMA", "SPECIFICATION", "WRITING"],
-      "fr": ["CADRAGE PRODUIT", "UX / UI", "DESIGN SYSTEM", "FIGMA", "SPÉCIFICATION", "ÉCRITURE"]
+      "en": ["Product framing", "UX / UI", "Design systems", "Figma", "Specification", "Writing"],
+      "fr": ["Cadrage produit", "UX / UI", "Design system", "Figma", "Spécification", "Écriture"]
     },
     "ai": {
-      "en": ["CLAUDE CODE", "CODEX", "GEMINI (IMAGE)"],
-      "fr": ["CLAUDE CODE", "CODEX", "GEMINI (IMAGE)"]
+      "en": ["Claude Code", "Codex", "Gemini (image)"],
+      "fr": ["Claude Code", "Codex", "Gemini (image)"]
     },
-    "tech": ["TYPESCRIPT", "REACT / NEXT.JS", "REACT NATIVE", "NODE.JS / NESTJS", "POSTGRESQL", "VITEST / PLAYWRIGHT", "DOCKER / COOLIFY", "CI/CD"],
+    "tech": ["TypeScript", "React / Next.js", "React Native", "Node.js / NestJS", "PostgreSQL", "Vitest / Playwright", "Docker / Coolify", "CI/CD"],
     "languages": [
       {
         "name": "Français",
