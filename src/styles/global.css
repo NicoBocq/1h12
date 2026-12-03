@@ -87,6 +87,23 @@
   --animate-hand-hour: hand-hour 1.4s cubic-bezier(0.65, 0, 0.35, 1);
   --animate-hand-minute: hand-minute 1.4s cubic-bezier(0.65, 0, 0.35, 1);
 
+  --animate-swing-up: swing-up 450ms ease-in-out;
+  --animate-swing-down: swing-down 450ms ease-in-out;
+
+  @keyframes swing-up {
+    40%,
+    60% {
+      font-weight: 900;
+    }
+  }
+
+  @keyframes swing-down {
+    40%,
+    60% {
+      font-weight: 200;
+    }
+  }
+
   @keyframes hand-hour {
     from {
       transform: rotate(0deg);
@@ -138,21 +155,6 @@
   ::view-transition-group(shot) {
     animation-duration: 380ms;
     animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
-  }
-}
-
-@layer components {
-  .kinetic-letter {
-    display: inline-block;
-    font-variation-settings: "wght" var(--w, 400);
-    will-change: font-variation-settings;
-    transition: font-variation-settings 0.18s ease;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .kinetic-letter {
-      transition: none;
-    }
   }
 }
 

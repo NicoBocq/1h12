@@ -1,0 +1,46 @@
+---
+import { cva, type VariantProps } from 'class-variance-authority'
+
+const letter = cva('', {
+  variants: {
+    variant: {
+      up: 'motion-safe:group-data-running/wave:animate-swing-up',
+      down: 'motion-safe:group-data-running/wave:animate-swing-down',
+    },
+  },
+  defaultVariants: { variant: 'up' },
+})
+
+interface Props extends VariantProps<typeof letter> {
+  text: string
+  delays?: number[]
+}
+
+const STAGGER = 30
+
+const { text, variant, delays } = Astro.props
+---
+
+{[...text].map((char, index) => <span class={letter({ variant })} style={`animation-delay: ${delays?.[index] ?? index * STAGGER}ms`} aria-hidden="true">{char}</span>)}
+
+<script>
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+
+  function release(host: HTMLElement) {
+    const waves = host.getAnimations({ subtree: true }).filter((animation) => animation instanceof CSSAnimation)
+    Promise.allSettled(waves.map((wave) => wave.finished)).then(() => host.removeAttribute('data-running'))
+  }
+
+  function run(host: HTMLElement) {
+    if (host.hasAttribute('data-running')) return
+    host.setAttribute('data-running', '')
+    release(host)
+  }
+
+  for (const host of document.querySelectorAll<HTMLElement>('[data-wave]')) {
+    if (host.hasAttribute('data-running')) release(host)
+    if (!canHover) continue
+    const triggers = host.dataset.wave === 'links' ? [...host.querySelectorAll('a')] : [host]
+    for (const trigger of triggers) trigger.addEventListener('mouseenter', () => run(host))
+  }
+</script>

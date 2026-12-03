@@ -1,5 +1,6 @@
 ---
 import HeroName from '../components/HeroName.astro'
+import Kinetic from '../components/Kinetic.astro'
 import Label from '../components/Label.astro'
 import LiveLink from '../components/LiveLink.astro'
 import ProjectMeta from '../components/ProjectMeta.astro'
@@ -68,10 +69,10 @@ const jsonLd = {
         projects.map((project, index) => {
           const page = path(lang, project.id)
           return (
-            <li class="entry group scroll-mt-(--topbar-h) border-b pt-16 pb-18 transition-border max-md:pt-12 max-md:pb-14" id={project.id}>
+            <li class="entry group/wave scroll-mt-(--topbar-h) border-b pt-16 pb-18 transition-border max-md:pt-12 max-md:pb-14" id={project.id} data-wave="links">
               <ProjectMeta project={project} lang={lang} />
-              <h2 class="mt-3.5 mb-9 text-display font-bold transition-[font-weight] duration-200 mouse:group-has-[a:hover]:font-black">
-                <a href={page}>{project.data.title}</a>
+              <h2 class="mt-3.5 mb-9 text-display font-bold">
+                <a href={page} aria-label={project.data.title}><Kinetic text={project.data.title} /></a>
               </h2>
               <div class="grid gap-8 xl:grid-cols-feature xl:gap-14">
                 <Shots project={project} lang={lang} href={page} eager={index === 0} />
