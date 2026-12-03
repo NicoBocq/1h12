@@ -7,30 +7,30 @@
   "year": "2026",
   "date": "2026-06",
   "category": {
-    "en": "Private social network",
-    "fr": "Réseau social privé"
+    "en": "Private recommendation network",
+    "fr": "Réseau social de recommandation privé"
   },
   "pitch": {
-    "fr": "Une application pour parler de films, de séries, de jeux et de livres dans des cercles privés, où l'on entre sur invitation. Chaque œuvre y a son propre fil de discussion.",
-    "en": "An app for talking about films, series, games and books in private circles you join by invitation. Each title has its own thread."
+    "fr": "Vos films, séries, jeux et livres méritent mieux que votre messagerie.",
+    "en": "Your films, series, games and books deserve better than your group chat."
   },
   "question": {
     "en": "How do you make sure the code is reliable in a language you don't really know?",
     "fr": "Comment s'assurer que le code est fiable dans un langage qu'on ne maîtrise pas ?"
   },
-  "models": "Claude · Go",
+  "models": "Claude Fable 5 · Opus 4.8",
   "story": {
     "idea": {
-      "fr": "Dans un groupe WhatsApp, une recommandation de film disparaît au bout de dix messages, et il y a toujours quelqu'un pour raconter la fin. Dans Bulle, chaque œuvre a son fil et les spoilers sont masqués.",
-      "en": "In a WhatsApp group, a film recommendation is gone after ten messages, and there is always someone who gives away the ending. In Bulle, each title has its own thread and spoilers are hidden."
+      "fr": "Dans une messagerie, une recommandation disparaît au bout de dix messages, et il y a toujours quelqu'un pour raconter la fin. Dans Bulle, chaque œuvre est ancrée et on peut y revenir quand on veut pour ajouter son grain de sel sans risque de spoil.",
+      "en": "In a group chat, a recommendation is gone after ten messages, and there is always someone who gives away the ending. In Bulle, every title has a place of its own: you can come back to it whenever you like and add your two cents, with no risk of spoilers."
     },
     "iterations": {
-      "fr": "Pour chaque fonctionnalité, je me pose la même question : est-ce que ça pourrait exister tel quel dans WhatsApp ? Si la réponse est oui, elle n'a pas sa place dans Bulle. C'est ainsi que j'ai retiré le statut « vu », les votes pour et contre, et une page qui regroupait toutes les discussions, supprimée au bout de six jours. À l'inverse, j'ai repris huit fois le masquage des spoilers, parce que c'est la fonction qui distingue le plus Bulle d'une messagerie.",
-      "en": "For every feature I ask the same question: could this exist as it is in WhatsApp? If the answer is yes, it has no place in Bulle. That is how I removed the “seen” status, the up and down votes, and a page that gathered all the discussions, dropped after six days. The spoiler masking, on the other hand, I reworked eight times, because it is the feature that most sets Bulle apart from a messaging app."
+      "fr": "Les décisions du projet sont écrites dans des fichiers Markdown que Claude relit à chaque session. L'une d'elles sert de test pour chaque fonctionnalité : est-ce qu'elle pourrait exister telle quelle dans WhatsApp ? Si la réponse est oui, elle n'a pas sa place dans Bulle. De même, les fonctionnalités qui font la force de Reddit (upvote notamment) n'ont pas forcément leur place dans le contexte d'un groupe privé.",
+      "en": "The project's decisions are written down in Markdown files that Claude rereads at every session. One of them is a test for every feature: could it exist as it is in WhatsApp? If the answer is yes, it has no place in Bulle. In the same way, the features that make Reddit strong, upvotes in particular, do not necessarily belong in a private group."
     },
     "bench": {
-      "fr": "Je ne maîtrise pas le Go. J'ai choisi ce langage exprès, pour voir si Claude pouvait s'occuper seul d'un serveur dont je suis incapable de relire le code ligne à ligne. Je vérifie donc autre chose : ce que l'API promet et la façon dont l'application se comporte, avec des tests qui la parcourent de bout en bout.",
-      "en": "I can't write Go. I chose it on purpose, to see whether Claude could look after a backend whose code I am unable to review line by line. So I check something else: what the API promises and how the app behaves, with end-to-end tests."
+      "fr": "Je ne connais pas le Go. J'ai choisi ce langage pour tester la pertinence de laisser Claude générer entièrement le backend tout en mettant en place des contrôles assurant la viabilité du projet : ce que l'API promet et la façon dont l'application se comporte, avec des tests e2e qui la parcourent de bout en bout.",
+      "en": "I don't know Go. I chose it to find out whether it made sense to let Claude generate the whole backend, as long as I put checks in place to keep the project viable: what the API promises and how the app behaves, with e2e tests that walk through it from end to end."
     }
   },
   "format": "phone",

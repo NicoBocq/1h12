@@ -21,7 +21,8 @@ TypeScript is pinned to version 6 because `astro check` does not support TypeScr
 ## Architecture
 
 - `src/content/projects/*.json`: one file per project, validated by the schema in `src/content.config.ts`. The file name is the slug and the URL. `order` sets the position, newest first.
-- `src/data/site.ts`: everything else (profile, resume, interface copy, page meta), typed by the `Site` interface.
+- `src/content/site/*.json`: everything else, in three files. `profile.json` holds the profile, the home intro and the background text; `resume.json` the bio, skills, method and resume entries; `ui.json` the interface copy and page meta.
+- `src/data/site.ts`: assembles those three files into `site` and validates them with a Zod schema. It holds no content. A missing or unknown key fails the build, so a new key is added to the schema first.
 - `src/i18n.ts`: `Localized` values are `{ en, fr }`. `t()` resolves one value, `resolve()` a whole object, `path(lang, route)` builds a URL.
 - `src/views/`: `HomeView`, `ProjectView` and `ResumeView` hold the markup and take a `lang` prop.
 - `src/pages/`: thin files only, one per route and per language (`pages/x.astro` and `pages/fr/x.astro`), each rendering a view. `sitemap.xml.ts` generates the sitemap.

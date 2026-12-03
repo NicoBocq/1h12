@@ -47,8 +47,7 @@ const story = resolve(project.data.story, lang)
           <p class="mb-3.5 max-w-story text-lg">{story.iterations}</p>
         </section>
         <section>
-          <Label as="h2" class="mb-4">{labels.bench}</Label>
-          <p class="mb-3.5 max-w-question text-question font-bold">{t(project.data.question, lang)}</p>
+          <h2 class="mb-3.5 max-w-question text-question font-bold">{t(project.data.question, lang)}</h2>
           <p class="mb-3.5 max-w-story text-lg">{story.bench}</p>
           <span class="mt-3.5 block font-mono text-xs tracking-wide text-muted">{models}</span>
         </section>

@@ -79,7 +79,6 @@
   --container-tagline: 26ch;
   --container-lede: 34ch;
   --container-pitch: 38ch;
-  --container-premise: 42ch;
   --container-story: 44ch;
 
   --default-transition-duration: 300ms;
@@ -175,5 +174,5 @@
 }
 
 @utility max-h-zoom {
-  max-height: calc(100dvh - 9rem);
+  max-height: calc(100dvh - 5rem);
 }

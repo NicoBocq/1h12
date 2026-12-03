@@ -1,0 +1,126 @@
+{
+  "sections": {
+    "method": {
+      "en": "Method",
+      "fr": "Méthode"
+    },
+    "career": {
+      "en": "Background",
+      "fr": "Parcours"
+    }
+  },
+  "work": {
+    "idea": {
+      "en": "The starting idea",
+      "fr": "L'idée de départ"
+    },
+    "iterations": {
+      "en": "The iterations",
+      "fr": "Les itérations"
+    },
+    "read": {
+      "en": "Read the project",
+      "fr": "Lire le projet"
+    },
+    "all": {
+      "en": "All projects",
+      "fr": "Tous les projets"
+    },
+    "next": {
+      "en": "Next project",
+      "fr": "Projet suivant"
+    }
+  },
+  "resume": {
+    "about": {
+      "en": "About",
+      "fr": "À propos"
+    },
+    "experience": {
+      "en": "Experience",
+      "fr": "Expérience"
+    },
+    "skills": {
+      "en": "Skills",
+      "fr": "Compétences"
+    },
+    "projects": {
+      "en": "Side projects",
+      "fr": "Projets personnels"
+    },
+    "teaching": {
+      "en": "Teaching",
+      "fr": "Enseignement"
+    },
+    "education": {
+      "en": "Education",
+      "fr": "Formation"
+    },
+    "languages": {
+      "en": "Languages",
+      "fr": "Langues"
+    }
+  },
+  "skillLabels": {
+    "product": {
+      "en": "Product & design",
+      "fr": "Produit & design"
+    },
+    "ai": {
+      "en": "Agents & AI",
+      "fr": "Agents & IA"
+    },
+    "tech": "Tech"
+  },
+  "nav": {
+    "back": {
+      "en": "Back",
+      "fr": "Retour"
+    },
+    "print": {
+      "en": "Print / Save as PDF",
+      "fr": "Imprimer / PDF"
+    },
+    "resume": {
+      "en": "RESUME",
+      "fr": "CV"
+    },
+    "fullResume": {
+      "en": "Full resume",
+      "fr": "CV complet"
+    }
+  },
+  "viewer": {
+    "close": {
+      "en": "Close",
+      "fr": "Fermer"
+    },
+    "previous": {
+      "en": "Previous screenshot",
+      "fr": "Capture précédente"
+    },
+    "next": {
+      "en": "Next screenshot",
+      "fr": "Capture suivante"
+    }
+  },
+  "meta": {
+    "home": {
+      "title": "Nicolas Bocquet - Product Engineer",
+      "description": {
+        "en": "Nicolas Bocquet, product engineer in Marseille. AI finally let me build the side projects I had long put off: games and apps that showed me how far a model, and my own creativity, could go.",
+        "fr": "Nicolas Bocquet, product engineer à Marseille. Grâce à l'IA, j'ai enfin réalisé les projets personnels que je repoussais depuis longtemps : des jeux et des applications qui m'ont permis de voir jusqu'où pouvaient aller un modèle et ma créativité."
+      }
+    },
+    "resume": {
+      "title": {
+        "en": "Nicolas Bocquet - Resume",
+        "fr": "Nicolas Bocquet - CV"
+      },
+      "description": {
+        "en": "Resume of Nicolas Bocquet, product engineer in Marseille. On the web since 1999; since late 2025 I direct the agents that write the code and answer for what ships.",
+        "fr": "CV de Nicolas Bocquet, product engineer à Marseille. Dans le web depuis 1999 ; depuis fin 2025, je dirige les agents qui écrivent le code et je réponds de ce qui part en production."
+      }
+    }
+  }
+}

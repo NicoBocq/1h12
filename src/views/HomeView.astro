@@ -59,7 +59,6 @@ const jsonLd = {
     </div>
     <div>
       <p class="max-w-tagline text-tagline text-balance" id="profile-tagline"><strong class="block font-extrabold">{profile.tagline.lead}</strong> {profile.tagline.rest}</p>
-      <p class="mt-5 max-w-premise text-muted" id="profile-premise">{profile.premise}</p>
     </div>
   </section>
 
@@ -79,8 +78,7 @@ const jsonLd = {
                 <div class="flex flex-col gap-8">
                   <p class="max-w-pitch text-pitch">{t(project.data.pitch, lang)}</p>
                   <div class="border-t pt-6 transition-border">
-                    <Label>{ui.work.bench}</Label>
-                    <p class="mt-2.5 max-w-question text-question font-bold">{t(project.data.question, lang)}</p>
+                    <p class="max-w-question text-question font-bold">{t(project.data.question, lang)}</p>
                     <span class="mt-3.5 block font-mono text-xs tracking-wide text-muted">{project.data.models}</span>
                   </div>
                   <div class="flex flex-wrap items-baseline gap-x-8 gap-y-3 font-mono text-xs tracking-wide xl:mt-auto">

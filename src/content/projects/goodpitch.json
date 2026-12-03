@@ -7,16 +7,16 @@
   "year": "2026",
   "date": "2026-07",
   "category": {
-    "en": "Daily quiz",
-    "fr": "Quiz quotidien"
+    "en": "Quiz",
+    "fr": "Quiz"
   },
   "pitch": {
-    "fr": "On devine un film ou une série à partir de son synopsis officiel, qui se dévoile phrase par phrase. Il y a cinq quiz par jour, les mêmes pour tout le monde, et chacun ne se joue qu'une fois.",
-    "en": "You guess a film or a series from its official synopsis, revealed one sentence at a time. There are five quizzes a day, the same for everyone, and each can only be played once."
+    "fr": "On devine un film ou une série à partir de son synopsis officiel, qui se dévoile phrase par phrase.",
+    "en": "You guess a film or a series from its official synopsis, revealed one sentence at a time."
   },
   "question": {
-    "en": "How do you build a game that renews itself, with no AI and no admin?",
-    "fr": "Comment faire un jeu qui se renouvelle seul, sans IA ni administration ?"
+    "en": "How do you build a game that renews itself?",
+    "fr": "Comment faire un jeu qui se renouvelle seul ?"
   },
   "models": "Claude Fable 5 · Opus 4.8",
   "story": {
@@ -25,12 +25,12 @@
       "en": "There was already a film quiz whose idea I really liked, though not the way it was made. I wanted to build the same game without everything that bothered me."
     },
     "iterations": {
-      "fr": "La première version fabriquait de fausses bandes-annonces animées. Trois jours plus tard, j'avais tout retiré pour ne garder que du texte sur un fond de couleur, et le jeu était meilleur ainsi. Le chronomètre et le compteur de jours consécutifs ont fini par disparaître, eux aussi.",
-      "en": "The first version generated fake animated trailers. Three days later I had removed all of it and kept only text on a coloured background, and the game was better that way. The timer and the streak counter eventually went as well."
+      "fr": "La première version fabriquait de fausses bandes-annonces animées. Trois jours plus tard, j'avais tout retiré pour ne garder que du texte sur un fond de couleur, et le jeu était meilleur ainsi.",
+      "en": "The first version generated fake animated trailers. Three days later I had removed all of it and kept only text on a coloured background, and the game was better that way."
     },
     "bench": {
-      "en": "I wanted a game built around the official synopsis, one that renews itself every day without anyone looking after it. An AI could have rephrased those synopses or removed the clues, but I wanted to do without it. So the text stays the original one, and an algorithm blacks out the clues using the data that comes with each title, the main characters' names in particular. The day's five quizzes are put together the same way, by rules, with no admin page. It also had to be properly playable on a phone, which meant a custom autocomplete and a screen that adapts to the space the keyboard leaves.",
-      "fr": "Je voulais un jeu construit autour du synopsis officiel, et qui se renouvelle chaque jour sans que personne s'en occupe. Une IA aurait pu reformuler ces synopsis ou en retirer les indices, mais je voulais m'en passer. Le texte reste donc celui d'origine, et c'est un algorithme qui caviarde les indices à partir des données fournies avec chaque œuvre, notamment le nom des personnages principaux. Les cinq quiz du jour sont composés de la même façon, par des règles, sans page d'administration. Il fallait aussi qu'il soit vraiment jouable sur un téléphone, ce qui a demandé une autocomplétion sur mesure et un écran qui s'adapte à la place laissée par le clavier."
+      "en": "I wanted a game built around the official synopsis, one that renews itself every day without anyone looking after it. An AI could have rephrased those synopses or removed the clues, but I wanted to do without it. So the text stays the original one, and an algorithm blacks out the clues using the data that comes with each title, the main characters' names in particular. The generation is procedural: each quiz is a recipe (era, type of title, popularity) applied to the day's date, so it is the same for everyone, with no admin page. It also had to be properly playable on a phone, which meant a custom autocomplete and a screen that adapts to the space the keyboard leaves.",
+      "fr": "Je voulais un jeu construit autour du synopsis officiel, et qui se renouvelle chaque jour sans que personne s'en occupe. Une IA aurait pu reformuler ces synopsis ou en retirer les indices, mais je voulais m'en passer. Le texte reste donc celui d'origine, et c'est un algorithme qui caviarde les indices à partir des données fournies avec chaque œuvre, notamment le nom des personnages principaux. La génération est procédurale : chaque quiz est une recette (époque, type d'œuvre, popularité) appliquée à la date du jour, donc identique pour tout le monde, sans page d'administration. Il fallait aussi qu'il soit vraiment jouable sur un téléphone, ce qui a demandé une autocomplétion sur mesure et un écran qui s'adapte à la place laissée par le clavier."
     }
   },
   "format": "phone",

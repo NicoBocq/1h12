@@ -1,0 +1,34 @@
+{
+  "profile": {
+    "firstname": "Nicolas",
+    "lastname": "Bocquet",
+    "email": "nicolas@1h12.com",
+    "location": "Marseille, FR",
+    "domain": "1h12.com",
+    "shortRole": "Product Engineer",
+    "tagline": {
+      "lead": {
+        "en": "AI finally let me build the side projects I had long put off.",
+        "fr": "Grâce à l'IA, j'ai enfin réalisé les projets personnels que je repoussais depuis longtemps."
+      },
+      "rest": {
+        "en": "Each one was also a chance to see how far a model, and my own creativity, could go.",
+        "fr": "Chacun a aussi été l'occasion de voir jusqu'où pouvaient aller un modèle et ma créativité."
+      }
+    },
+    "status": {
+      "en": "Open to opportunities · CDI · Remote or Marseille area",
+      "fr": "À l'écoute des opportunités · CDI · Remote ou région marseillaise"
+    }
+  },
+  "career": {
+    "text": {
+      "en": "I built my first website in 1999. I then spent twelve years at La Provence, a regional daily, first as digital project manager and then as a journalist. I came back to web development in 2019, and I work at INFORCA today.",
+      "fr": "J'ai fait mon premier site web en 1999. J'ai ensuite passé douze ans à La Provence, d'abord comme chef de projet numérique, puis comme journaliste. Je suis revenu au développement web en 2019, et je travaille aujourd'hui chez INFORCA."
+    },
+    "origin": {
+      "en": "1h12 is the title of my graduation short film. I kept the domain.",
+      "fr": "1h12, c'est le titre de mon court-métrage de fin d'études. J'ai gardé le domaine."
+    }
+  }
+}

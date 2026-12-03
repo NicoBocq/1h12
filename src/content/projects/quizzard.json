@@ -18,7 +18,7 @@
     "en": "How do you turn a multiple-choice quiz into a game that is actually fun?",
     "fr": "Comment faire d'un QCM un jeu vraiment amusant ?"
   },
-  "models": "Claude Fable 5.2 · Opus 5.5 · Haiku 5.5",
+  "models": "Claude Fable 5.2",
   "story": {
     "idea": {
       "fr": "Ma fille est en sixième. Je voulais lui faire un vrai jeu, avec une carte, des monstres et des boss, où l'on gagne les combats en répondant à des questions.",
