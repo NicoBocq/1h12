@@ -11,8 +11,8 @@
     "fr": "Jeu de rôle"
   },
   "pitch": {
-    "en": "It is a real pixel-art role-playing game, not a quiz in disguise: the questions are its combat system.",
-    "fr": "C'est un vrai jeu de rôle en pixel art, et non un QCM déguisé : on s'y bat à coups de bonnes réponses."
+    "en": "Answer right, hit hard.",
+    "fr": "Réponds juste, frappe fort."
   },
   "question": {
     "en": "How do you turn a multiple-choice quiz into a game that is actually fun?",
@@ -25,8 +25,8 @@
       "en": "My daughter is in sixth grade. I wanted to make her a real game, with a map, monsters and bosses, where you win fights by answering questions."
     },
     "iterations": {
-      "fr": "Au départ, c'était un outil pour réviser les maths et l'anglais. Au bout de trois jours, il ressemblait trop à un cahier de vacances. Les mondes sont donc passés à la culture générale, et les questions de cours ont été confiées au méchant du jeu. Au fil des versions, le combat a pris les règles d'un jeu de rôle : on choisit la force de son coup, on gère ses bonus, et les boss lancent des sorts, comme la Gomme, qui efface peu à peu les réponses.",
-      "en": "It began as a tool for revising maths and English. After three days, it felt too much like a holiday workbook. So the worlds moved to general knowledge, and the school questions were handed to the game's villain. Over the versions, combat took on the rules of a role-playing game: you choose how hard to hit, you manage your bonuses, and the bosses cast spells, like the Eraser, which slowly rubs out the answers."
+      "fr": "Au départ, c'était un outil pour réviser les maths et l'anglais. Au bout de trois jours, il ressemblait trop à un cahier de vacances. Les mondes sont donc passés à la culture générale, et les questions de cours arrivent désormais sous forme d'embuscades. Au fil des versions, le combat a pris les règles d'un jeu de rôle : on choisit la force de son coup, on gère ses bonus, et les boss lancent des sorts, comme la Gomme, qui efface peu à peu les réponses.",
+      "en": "It began as a tool for revising maths and English. After three days, it felt too much like a holiday workbook. So the worlds moved to general knowledge, and the school questions now turn up as ambushes. Over the versions, combat took on the rules of a role-playing game: you choose how hard to hit, you manage your bonuses, and the bosses cast spells, like the Eraser, which slowly rubs out the answers."
     },
     "bench": {
       "en": "On paper the idea was simple: a multiple-choice quiz inside a role-playing game. It was no fun as it stood, and it took a lot of conversations with the model to make it so. That is mostly where it helped me: talking through the rules, trying new ones and starting again, until the game was simple, worked, and had drawings that all belong together.",

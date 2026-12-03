@@ -11,8 +11,8 @@
     "fr": "Quiz"
   },
   "pitch": {
-    "fr": "On devine un film ou une série à partir de son synopsis officiel, qui se dévoile phrase par phrase.",
-    "en": "You guess a film or a series from its official synopsis, revealed one sentence at a time."
+    "fr": "Devinez le film avant la fin de son synopsis.",
+    "en": "Guess the film before its synopsis ends."
   },
   "question": {
     "en": "How do you build a game that renews itself?",

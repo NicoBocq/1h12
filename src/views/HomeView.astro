@@ -76,10 +76,10 @@ const jsonLd = {
               <div class="grid gap-8 xl:grid-cols-feature xl:gap-14">
                 <Shots project={project} lang={lang} href={page} eager={index === 0} />
                 <div class="flex flex-col gap-8">
-                  <p class="max-w-pitch text-pitch">{t(project.data.pitch, lang)}</p>
+                  <p class="max-w-question text-question font-bold">{t(project.data.pitch, lang)}</p>
                   <div class="border-t pt-6 transition-border">
-                    <p class="max-w-question text-question font-bold">{t(project.data.question, lang)}</p>
-                    <span class="mt-3.5 block font-mono text-xs tracking-wide text-muted">{project.data.models}</span>
+                    <Label>{`${ui.work.stake} ${project.data.models}`}</Label>
+                    <p class="mt-2.5 max-w-pitch text-pitch">{t(project.data.question, lang)}</p>
                   </div>
                   <div class="flex flex-wrap items-baseline gap-x-8 gap-y-3 font-mono text-xs tracking-wide xl:mt-auto">
                     <TextLink href={page}>
