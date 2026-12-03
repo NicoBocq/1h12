@@ -11,8 +11,8 @@
     "fr": "Quiz"
   },
   "pitch": {
-    "fr": "Devinez le film avant la fin de son synopsis.",
-    "en": "Guess the film before its synopsis ends."
+    "fr": "Devinez un film à partir de son synopsis",
+    "en": "Guess a film from its synopsis"
   },
   "question": {
     "en": "How do you build a game that renews itself?",

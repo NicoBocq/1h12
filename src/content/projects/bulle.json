@@ -11,8 +11,8 @@
     "fr": "Réseau social de recommandation privé"
   },
   "pitch": {
-    "fr": "Vos recommandations méritent mieux que de se perdre dans une conversation de groupe.",
-    "en": "Your recommendations deserve better than getting lost in a group chat."
+    "fr": "Vos recommandations méritent mieux que de se perdre dans une conversation de groupe",
+    "en": "Your recommendations deserve better than getting lost in a group chat"
   },
   "question": {
     "en": "How do you make sure the code is reliable in a language you don't really know?",
@@ -25,8 +25,8 @@
       "en": "In a group chat, a recommendation is gone after ten messages, and there is always someone who gives away the ending. In Bulle, every title has a place of its own: you can come back to it whenever you like and add your two cents, with no risk of spoilers."
     },
     "iterations": {
-      "fr": "Les décisions du projet sont écrites dans des fichiers Markdown que Claude relit à chaque session. L'une d'elles sert de test pour chaque fonctionnalité : est-ce qu'elle pourrait exister telle quelle dans WhatsApp ? Si la réponse est oui, elle n'a pas sa place dans Bulle. De même, les fonctionnalités qui font la force de Reddit (upvote notamment) n'ont pas forcément leur place dans le contexte d'un groupe privé.",
-      "en": "The project's decisions are written down in Markdown files that Claude rereads at every session. One of them is a test for every feature: could it exist as it is in WhatsApp? If the answer is yes, it has no place in Bulle. In the same way, the features that make Reddit strong, upvotes in particular, do not necessarily belong in a private group."
+      "fr": "Les décisions sur les fonctionnalités et l'ergonomie sont écrites dans des fichiers Markdown que Claude relit à chaque session. Elles disent par exemple qu'une fonctionnalité qui pourrait exister telle quelle dans WhatsApp n'a pas sa place dans Bulle, et que celles qui font la force de Reddit (upvote notamment) n'ont pas forcément la leur dans un groupe privé.",
+      "en": "Decisions about features and ergonomics are written down in Markdown files that Claude rereads at every session. They say, for example, that a feature that could exist as it is in WhatsApp has no place in Bulle, and that the ones that make Reddit strong, upvotes in particular, do not necessarily belong in a private group."
     },
     "bench": {
       "fr": "Je ne connais pas le Go. J'ai choisi ce langage pour tester la pertinence de laisser Claude générer entièrement le backend tout en mettant en place des contrôles assurant la viabilité du projet : ce que l'API promet et la façon dont l'application se comporte, avec des tests e2e qui la parcourent de bout en bout.",

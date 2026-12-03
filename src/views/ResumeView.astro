@@ -85,7 +85,7 @@ const toolsClass = 'flex h-10 items-center gap-5 bg-background px-3 max-md:bg-tr
             return (
               <ResumeEntry title={title} href={link} meta={`${year} | ${host}`}>
                 <p class="mb-2 text-doc text-foreground/80">
-                  <strong class="font-semibold text-foreground">{t(project.data.category, lang)}.</strong> {t(project.data.pitch, lang)}
+                  <strong class="font-semibold text-foreground">{t(project.data.category, lang)}</strong> · {t(project.data.pitch, lang)}
                 </p>
                 <span class="mt-1.5 block font-mono text-xs text-muted">{stack.join(' · ')}</span>
               </ResumeEntry>

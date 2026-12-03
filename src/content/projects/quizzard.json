@@ -11,8 +11,8 @@
     "fr": "Jeu de rôle"
   },
   "pitch": {
-    "en": "Answer right, hit hard.",
-    "fr": "Réponds juste, frappe fort."
+    "en": "Answer right, hit hard",
+    "fr": "Réponds juste, frappe fort"
   },
   "question": {
     "en": "How do you turn a multiple-choice quiz into a game that is actually fun?",
@@ -21,8 +21,8 @@
   "models": "Claude Fable 5.2",
   "story": {
     "idea": {
-      "fr": "Ma fille est en sixième. Je voulais lui faire un vrai jeu, avec une carte, des monstres et des boss, où l'on gagne les combats en répondant à des questions.",
-      "en": "My daughter is in sixth grade. I wanted to make her a real game, with a map, monsters and bosses, where you win fights by answering questions."
+      "fr": "Ma fille de onze ans aime les QCM. Alors pourquoi ne pas essayer de réinventer ce genre de jeu pour elle ?",
+      "en": "My eleven-year-old daughter likes multiple-choice quizzes. So why not try to reinvent that kind of game for her?"
     },
     "iterations": {
       "fr": "Au départ, c'était un outil pour réviser les maths et l'anglais. Au bout de trois jours, il ressemblait trop à un cahier de vacances. Les mondes sont donc passés à la culture générale, et les questions de cours arrivent désormais sous forme d'embuscades. Au fil des versions, le combat a pris les règles d'un jeu de rôle : on choisit la force de son coup, on gère ses bonus, et les boss lancent des sorts, comme la Gomme, qui efface peu à peu les réponses.",
