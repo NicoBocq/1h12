@@ -128,11 +128,13 @@
     --topbar-h: 72px;
   }
 
-  [data-theme="dark"]:not(.light) {
-    --color-background: #0a0a0a;
-    --color-foreground: #f0f0f0;
-    --color-border: #f0f0f0;
-    --color-muted: #888888;
+  @media not print {
+    [data-theme="dark"] {
+      --color-background: #0a0a0a;
+      --color-foreground: #f0f0f0;
+      --color-border: #f0f0f0;
+      --color-muted: #888888;
+    }
   }
 
   *,
@@ -182,6 +184,10 @@
 
 @utility grid-cols-skills {
   grid-template-columns: 9.5rem minmax(0, 1fr);
+}
+
+@utility grid-cols-resume {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
 }
 
 @utility grid-cols-resume-foot {

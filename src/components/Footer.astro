@@ -13,7 +13,7 @@ const { career, profile, ui } = resolve(site, lang)
 const [user, domain] = profile.email.split('@')
 ---
 
-<footer class="flex items-end justify-between gap-8 border-t py-8 transition-border max-md:flex-col max-md:items-start max-md:justify-start max-md:gap-6" id="contact">
+<footer class="flex items-end justify-between gap-8 border-t py-8 transition-border max-md:flex-col max-md:items-start max-md:justify-start max-md:gap-6 print:hidden" id="contact">
   <ul class="flex flex-wrap gap-8 font-mono max-md:w-full">
     <li><TextLink variant="hairline" href="#" id="emailLink" data-user={user} data-domain={domain} aria-label="Copy Email Address">EMAIL</TextLink></li>
     <li>

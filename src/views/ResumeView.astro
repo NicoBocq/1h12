@@ -1,13 +1,12 @@
 ---
 import { Image } from 'astro:assets'
 import profileImage from '../assets/profile.jpeg'
-import LangSwitch from '../components/LangSwitch.astro'
 import ResumeEntry from '../components/ResumeEntry.astro'
 import ResumeSection from '../components/ResumeSection.astro'
 import TextLink from '../components/TextLink.astro'
 import { site } from '../data/site'
-import { type Lang, path, RESUME_PDF, resolve, t } from '../i18n'
-import Base from '../layouts/Base.astro'
+import { type Lang, RESUME_PDF, resolve, t } from '../i18n'
+import Site from '../layouts/Site.astro'
 import { getProjects } from '../projects'
 import '../styles/resume.css'
 
@@ -26,103 +25,99 @@ const skillRows: [string, string[]][] = [
   [ui.skillLabels.tech, skills.tech],
   [ui.resume.languages, languages],
 ]
-const toolsClass = 'flex h-10 items-center gap-5 bg-background px-3 max-md:bg-transparent max-md:px-0'
 ---
 
-<Base lang={lang} title={ui.meta.resume.title} description={ui.meta.resume.description} route="resume" ogType="profile" bodyClass="light mx-auto max-w-a4 bg-background p-16 text-foreground max-md:p-6 max-md:pt-24">
-  <div class="fixed inset-x-5 top-6 flex items-center justify-between max-md:inset-x-0 max-md:top-0 max-md:z-100 max-md:border-b max-md:border-border/10 max-md:bg-background/95 max-md:px-6 max-md:py-2 max-md:backdrop-blur-xs print:hidden">
-    <div class={toolsClass}>
-      <TextLink href={path(lang)}>{ui.nav.back}</TextLink>
-    </div>
-    <div class={toolsClass}>
-      <LangSwitch lang={lang} route="resume" />
-      <TextLink href={`/${RESUME_PDF[lang]}`} download>{ui.nav.download}</TextLink>
-    </div>
-  </div>
-
-  <div class="mb-10 flex items-start justify-between gap-8 not-print:max-md:flex-col-reverse not-print:max-md:gap-6">
-    <div class="flex-1">
-      <h1 class="text-4xl leading-none font-extrabold tracking-tight uppercase" id="resume-name">{profile.firstname} {profile.lastname}</h1>
-      <span class="mt-2 block font-mono text-lg" id="resume-role">{profile.shortRole} · {profile.location}</span>
-      <span class="mt-1.5 block font-mono text-sm text-muted" id="resume-status">{profile.status}</span>
-      <div class="mt-4 flex gap-6 font-mono text-sm">
-        <a class="border-b border-transparent" href="#" id="resume-email" data-email-user={emailUser} data-email-domain={emailDomain}></a>
-        <a class="border-b border-transparent" href={`https://${profile.domain}`} id="resume-website">{profile.domain}</a>
+<Site lang={lang} title={ui.meta.resume.title} description={ui.meta.resume.description} route="resume" ogType="profile">
+  <main class="not-print:pt-12 not-print:pb-16 not-print:xl:grid not-print:xl:grid-cols-resume not-print:xl:items-start not-print:xl:gap-x-14 not-print:xl:pt-0" id="resume">
+    <div class="mb-10 flex items-start justify-between gap-8 not-print:max-w-a4 not-print:max-md:flex-col-reverse not-print:max-md:gap-6 not-print:xl:sticky not-print:xl:top-(--topbar-h) not-print:xl:flex-col-reverse not-print:xl:gap-6 not-print:xl:pt-12">
+      <div class="flex-1">
+        <h1 class="text-4xl leading-none font-extrabold tracking-tight uppercase" id="resume-name">{profile.firstname} {profile.lastname}</h1>
+        <span class="mt-2 block font-mono text-lg" id="resume-role">{profile.shortRole} · {profile.location}</span>
+        <span class="mt-1.5 block font-mono text-sm text-muted" id="resume-status">{profile.status}</span>
+        <div class="mt-4 hidden gap-6 font-mono text-sm print:flex">
+          <a class="border-b border-transparent" href="#" id="resume-email" data-email-user={emailUser} data-email-domain={emailDomain}></a>
+          <a class="border-b border-transparent" href={`https://${profile.domain}`} id="resume-website">{profile.domain}</a>
+        </div>
+        <div class="mt-6 print:hidden">
+          <TextLink href={`/${RESUME_PDF[lang]}`} download>{ui.nav.download}</TextLink>
+        </div>
       </div>
+      <Image id="resume-image" class="size-30 rounded-xs object-cover contrast-120 grayscale not-print:max-md:size-20" src={profileImage} alt="Profile" width={240} loading="eager" />
     </div>
-    <Image id="resume-image" class="size-30 rounded-xs object-cover contrast-120 grayscale not-print:max-md:size-20" src={profileImage} alt="Profile" width={240} loading="eager" />
-  </div>
 
-  <div id="about-container">
-    <p class="text-doc-lg text-pretty">{bio}</p>
-  </div>
+    <div class="not-print:max-w-a4 not-print:xl:pt-12">
+      <div id="about-container">
+        <p class="text-doc-lg text-pretty">{bio}</p>
+      </div>
 
-  <ResumeSection title={ui.sections.method}>
-    <ul class="print:break-inside-avoid" id="method-list">
-      {method.map((rule) => <li class="mb-0.75 text-doc font-semibold">{rule}</li>)}
-    </ul>
-  </ResumeSection>
+      <ResumeSection title={ui.sections.method}>
+        <ul class="print:break-inside-avoid" id="method-list">
+          {method.map((rule) => <li class="mb-0.75 text-doc font-semibold">{rule}</li>)}
+        </ul>
+      </ResumeSection>
 
-  <ResumeSection title={ui.resume.experience}>
-    <div id="experience-list">
-      {
-        resume.experience.map((job) => (
-          <ResumeEntry class="mb-5 last:mb-0" title={job.role} meta={`${job.company} | ${job.period} | ${job.location}`}>
-            {job.summary && <p class="mb-2 text-doc text-foreground/80 last:mb-0">{job.summary}</p>}
-            {job.details && <ul class="mt-1.5 list-disc pl-4.75">{job.details.map((detail) => <li class="mb-1.25 text-doc text-foreground/80 [&_strong]:text-foreground" set:html={detail} />)}</ul>}
-          </ResumeEntry>
-        ))
-      }
-    </div>
-  </ResumeSection>
-
-  <ResumeSection title={ui.sections.projects}>
-    <div id="projects-list">
-      <div class="grid grid-cols-2 gap-x-10 gap-y-6 not-print:max-md:grid-cols-1">
-        {
-          projects.map((project) => {
-            const { title, link, host, year, stack } = project.data
-            return (
-              <ResumeEntry title={title} href={link} meta={`${year} | ${host}`}>
-                <p class="mb-2 text-doc text-foreground/80">
-                  <strong class="font-semibold text-foreground">{t(project.data.category, lang)}</strong> · {t(project.data.pitch, lang)}
-                </p>
-                <span class="mt-1.5 block font-mono text-xs text-muted">{stack.join(' · ')}</span>
+      <ResumeSection title={ui.resume.experience}>
+        <div id="experience-list">
+          {
+            resume.experience.map((job) => (
+              <ResumeEntry class="mb-5 last:mb-0" title={job.role} meta={`${job.company} | ${job.period} | ${job.location}`}>
+                {job.summary && <p class="mb-2 text-doc text-foreground/80 last:mb-0">{job.summary}</p>}
+                {job.details && <ul class="mt-1.5 list-disc pl-4.75">{job.details.map((detail) => <li class="mb-1.25 text-doc text-foreground/80 [&_strong]:text-foreground" set:html={detail} />)}</ul>}
               </ResumeEntry>
-            )
-          })
-        }
-      </div>
-    </div>
-  </ResumeSection>
+            ))
+          }
+        </div>
+      </ResumeSection>
 
-  <ResumeSection title={ui.resume.skills}>
-    <div id="skills-list">
-      {
-        skillRows.map(([label, items]) => (
-          <div class="mb-2 grid grid-cols-skills items-baseline gap-x-4 font-mono last:mb-0 not-print:max-md:grid-cols-1 print:break-inside-avoid">
-            <strong class="text-sm">{label}</strong>
-            <div class="text-xs text-foreground/80 uppercase">{items.join(' · ')}</div>
+      <ResumeSection title={ui.sections.projects}>
+        <div id="projects-list">
+          <div class="grid grid-cols-2 gap-x-10 gap-y-6 not-print:max-md:grid-cols-1">
+            {
+              projects.map((project) => {
+                const { title, link, host, year, stack } = project.data
+                return (
+                  <ResumeEntry title={title} href={link} meta={`${year} | ${host}`}>
+                    <p class="mb-2 text-doc text-foreground/80">
+                      <strong class="font-semibold text-foreground">{t(project.data.category, lang)}</strong> · {t(project.data.pitch, lang)}
+                    </p>
+                    <span class="mt-1.5 block font-mono text-xs text-muted">{stack.join(' · ')}</span>
+                  </ResumeEntry>
+                )
+              })
+            }
           </div>
-        ))
-      }
+        </div>
+      </ResumeSection>
+
+      <ResumeSection title={ui.resume.skills}>
+        <div id="skills-list">
+          {
+            skillRows.map(([label, items]) => (
+              <div class="mb-2 grid grid-cols-skills items-baseline gap-x-4 font-mono last:mb-0 not-print:max-md:grid-cols-1 print:break-inside-avoid">
+                <strong class="text-sm">{label}</strong>
+                <div class="text-xs text-foreground/80 uppercase">{items.join(' · ')}</div>
+              </div>
+            ))
+          }
+        </div>
+      </ResumeSection>
+
+      <div class="grid grid-cols-resume-foot gap-x-10 gap-y-6 not-print:max-md:grid-cols-1 not-print:max-md:gap-0 print:break-inside-avoid">
+        <ResumeSection title={ui.resume.teaching}>
+          <div id="teaching-list">
+            {resume.teaching.map((course) => <ResumeEntry class="mb-5 last:mb-0" title={course.role} meta={`${course.school} | ${course.period}`} />)}
+          </div>
+        </ResumeSection>
+
+        <ResumeSection title={ui.resume.education}>
+          <div id="education-list">
+            {resume.education.map((degree) => <ResumeEntry class="mb-5 last:mb-0" title={degree.degree} meta={`${degree.school} | ${degree.period}`} />)}
+          </div>
+        </ResumeSection>
+      </div>
     </div>
-  </ResumeSection>
-
-  <div class="grid grid-cols-resume-foot gap-x-10 gap-y-6 not-print:max-md:grid-cols-1 not-print:max-md:gap-0 print:break-inside-avoid">
-    <ResumeSection title={ui.resume.teaching}>
-      <div id="teaching-list">
-        {resume.teaching.map((course) => <ResumeEntry class="mb-5 last:mb-0" title={course.role} meta={`${course.school} | ${course.period}`} />)}
-      </div>
-    </ResumeSection>
-
-    <ResumeSection title={ui.resume.education}>
-      <div id="education-list">
-        {resume.education.map((degree) => <ResumeEntry class="mb-5 last:mb-0" title={degree.degree} meta={`${degree.school} | ${degree.period}`} />)}
-      </div>
-    </ResumeSection>
-  </div>
-</Base>
+  </main>
+</Site>
 
 <script>
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-email-user]')) {

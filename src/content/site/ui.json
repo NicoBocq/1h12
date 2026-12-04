@@ -77,10 +77,6 @@
     "tech": "Tech"
   },
   "nav": {
-    "back": {
-      "en": "Back",
-      "fr": "Retour"
-    },
     "download": {
       "en": "Download PDF",
       "fr": "Télécharger le PDF"

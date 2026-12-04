@@ -17,11 +17,11 @@ interface Props {
 }
 
 const { lang, route = '', current, ...meta } = Astro.props
-const bodyClass = `flex h-full flex-col bg-background text-foreground transition-colors${current ? ' page-project' : ''}`
+const bodyClass = `flex h-full flex-col bg-background text-foreground transition-colors print:block print:h-auto print:transition-none${current ? ' page-project' : ''}`
 ---
 
-<Base lang={lang} route={route} htmlClass="h-full" bodyClass={bodyClass} {...meta}>
-  <div class="mx-auto flex w-full max-w-site flex-1 flex-col p-8">
+<Base lang={lang} route={route} htmlClass="h-full print:h-auto" bodyClass={bodyClass} {...meta}>
+  <div class="mx-auto flex w-full max-w-site flex-1 flex-col p-8 print:block print:max-w-none print:p-0">
     <Topbar lang={lang} route={route} current={current} />
     <slot />
     <Footer lang={lang} />
