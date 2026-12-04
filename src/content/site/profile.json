@@ -8,12 +8,20 @@
     "shortRole": "Product Engineer",
     "tagline": {
       "lead": {
-        "en": "AI finally let me build the side projects I had long put off.",
-        "fr": "Grâce à l'IA, j'ai enfin réalisé les projets personnels que je repoussais depuis longtemps."
+        "en": "Here are my side projects.",
+        "fr": "Ici, mes projets perso."
+      },
+      "work": {
+        "en": "My career is",
+        "fr": "Mon parcours pro"
+      },
+      "resume": {
+        "en": "over here",
+        "fr": "ici"
       },
       "rest": {
-        "en": "Each one was also a chance to see how far a model, and my own creativity, could go.",
-        "fr": "Chacun a aussi été l'occasion de voir jusqu'où pouvaient aller un modèle et ma créativité."
+        "en": "I build, experiment and have fun, with the help of LLMs.",
+        "fr": "Je crée, j'expérimente et je me fais plaisir, avec l'aide des LLM."
       }
     },
     "status": {

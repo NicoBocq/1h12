@@ -52,21 +52,27 @@ const jsonLd = {
       <p class="mt-6 font-mono text-sm font-medium tracking-wide uppercase" id="profile-role">{profile.shortRole} · {profile.location}</p>
     </div>
     <div>
-      <p class="max-w-tagline text-tagline text-balance" id="profile-tagline"><strong class="block font-extrabold">{profile.tagline.lead}</strong> {profile.tagline.rest}</p>
+      <p class="max-w-tagline text-tagline text-balance" id="profile-tagline">
+        <strong class="block font-extrabold">
+          {profile.tagline.lead} {profile.tagline.work} <TextLink variant="inline" class="whitespace-nowrap" href={path(lang, 'resume')}>{profile.tagline.resume}</TextLink>.
+        </strong>
+        {profile.tagline.rest}
+      </p>
     </div>
   </section>
 
   <main id="main-content">
+    <Label as="h2" class="pt-16 max-md:pt-12">{ui.sections.projects}</Label>
     <ol id="journal">
       {
         projects.map((project, index) => {
           const page = path(lang, project.id)
           return (
-            <li class="entry group/wave scroll-mt-(--topbar-h) border-b pt-16 pb-18 transition-border max-md:pt-12 max-md:pb-14" id={project.id} data-wave="links">
+            <li class="entry group/wave scroll-mt-(--topbar-h) border-b pt-16 pb-18 transition-border first:pt-8 max-md:pt-12 max-md:pb-14 max-md:first:pt-6" id={project.id} data-wave="links">
               <ProjectMeta project={project} lang={lang} />
-              <h2 class="mt-3.5 mb-9 text-display font-bold">
+              <h3 class="mt-3.5 mb-9 text-display font-bold">
                 <a href={page} aria-label={project.data.title}><Kinetic text={project.data.title} /></a>
-              </h2>
+              </h3>
               <div class="grid gap-8 xl:grid-cols-feature xl:gap-14">
                 <Shots project={project} lang={lang} href={page} eager={index === 0} />
                 <div class="flex flex-col gap-8">

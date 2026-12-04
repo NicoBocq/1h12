@@ -7,6 +7,10 @@
     "career": {
       "en": "Background",
       "fr": "Parcours"
+    },
+    "projects": {
+      "en": "Side projects",
+      "fr": "Projets personnels"
     }
   },
   "work": {
@@ -47,10 +51,6 @@
     "skills": {
       "en": "Skills",
       "fr": "Compétences"
-    },
-    "projects": {
-      "en": "Side projects",
-      "fr": "Projets personnels"
     },
     "teaching": {
       "en": "Teaching",
